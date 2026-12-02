@@ -111,6 +111,17 @@ const Navbar: React.FC<NavbarProps> = ({ language, setLanguage, ui }) => {
                   )}
                 </button>
               ))}
+              <a
+                href="/automatisation-ia/"
+                className="group relative ml-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-primary-500 via-accent-500 to-rose-500 animate-glow transition-transform duration-300 hover:scale-110 focus-visible:scale-110 motion-reduce:animate-none motion-reduce:transition-none"
+              >
+                <Sparkles size={15} className="transition-transform duration-500 group-hover:rotate-12 group-hover:scale-125" />
+                {language === 'fr' ? 'Automatisation IA' : 'AI Automation'}
+                <span className="absolute -top-1 -right-1 flex h-3 w-3" aria-hidden="true">
+                  <span className="absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75 animate-ping motion-reduce:animate-none" />
+                  <span className="relative inline-flex h-3 w-3 rounded-full bg-rose-500 ring-2 ring-white dark:ring-navy-900" />
+                </span>
+              </a>
             </div>
 
             {/* Toggles */}
@@ -181,6 +192,17 @@ const Navbar: React.FC<NavbarProps> = ({ language, setLanguage, ui }) => {
                   {item.name}
                 </button>
               ))}
+              <a
+                href="/automatisation-ia/"
+                className="relative mt-2 flex w-full items-center gap-2 px-4 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-primary-500 via-accent-500 to-rose-500 animate-glow motion-reduce:animate-none"
+              >
+                <Sparkles size={16} />
+                {language === 'fr' ? 'Automatisation IA' : 'AI Automation'}
+                <span className="ml-auto flex h-2.5 w-2.5 relative" aria-hidden="true">
+                  <span className="absolute inline-flex h-full w-full rounded-full bg-white opacity-75 animate-ping motion-reduce:animate-none" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-white" />
+                </span>
+              </a>
             </div>
           </motion.div>
         )}

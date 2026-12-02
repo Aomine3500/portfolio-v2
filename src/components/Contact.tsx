@@ -337,6 +337,14 @@ const Contact: React.FC<ContactProps> = ({ contactInfo, ui, personalInfo, prefil
             <p className="text-gray-500 dark:text-gray-400 text-sm">
               &copy; {new Date().getFullYear()} {personalInfo.name} | {ui.footer}
             </p>
+            <p className="mt-3 text-sm text-gray-500 dark:text-gray-400 flex justify-center gap-6">
+              <a href="/automatisation-ia/" className="hover:text-primary-500 dark:hover:text-white transition-colors">
+                {navItems.some((i) => i.name === 'À propos') ? 'Automatisation IA' : 'AI Automation'}
+              </a>
+              <a href="/confidentialite/" className="hover:text-primary-500 dark:hover:text-white transition-colors">
+                {navItems.some((i) => i.name === 'À propos') ? 'Confidentialité' : 'Privacy'}
+              </a>
+            </p>
           </div>
         </div>
       </footer>
