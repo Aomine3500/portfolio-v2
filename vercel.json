@@ -1,8 +1,13 @@
 {
   "redirects": [
     {
-      "source": "/:path*",
-      "destination": "https://ahmedznouda.com/:path*",
+      "source": "/",
+      "destination": "https://ahmedznouda.com/",
+      "permanent": true
+    },
+    {
+      "source": "/:path(.*)",
+      "destination": "https://ahmedznouda.com/:path",
       "permanent": true
     }
   ]
