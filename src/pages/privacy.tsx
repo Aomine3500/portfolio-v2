@@ -49,7 +49,7 @@ const t: Record<Lang, { title: string; h1: string; updated: string; blocks: Bloc
       {
         h: "Hébergement et prestataires",
         p: [
-          "Le site est hébergé par Cloudflare (Cloudflare Pages). Les messages du formulaire transitent par EmailJS. Ces prestataires traitent les données techniques nécessaires à leur service (adresse IP, journaux).",
+          "Le site est hébergé par Cloudflare. Les messages du formulaire transitent par EmailJS. Ces prestataires traitent les données techniques nécessaires à leur service (adresse IP, journaux).",
         ],
       },
       {
@@ -97,7 +97,7 @@ const t: Record<Lang, { title: string; h1: string; updated: string; blocks: Bloc
       {
         h: "Hosting and providers",
         p: [
-          "The site is hosted by Cloudflare (Cloudflare Pages). Contact form messages go through EmailJS. These providers process the technical data needed for their service (IP address, logs).",
+          "The site is hosted by Cloudflare. Contact form messages go through EmailJS. These providers process the technical data needed for their service (IP address, logs).",
         ],
       },
       {
