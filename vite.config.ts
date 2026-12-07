@@ -15,6 +15,7 @@ export default defineConfig({
       input: {
         main: path.resolve(__dirname, "index.html"),
         automatisation: path.resolve(__dirname, "automatisation-ia/index.html"),
+        automatisationTunisie: path.resolve(__dirname, "automatisation-ia/tunisie/index.html"),
         confidentialite: path.resolve(__dirname, "confidentialite/index.html"),
       },
     },

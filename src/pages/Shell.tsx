@@ -5,7 +5,8 @@ import { useGlossPointer } from "../hooks/useGlossPointer";
 
 export type Lang = "en" | "fr";
 
-const initialLang = (): Lang => {
+const initialLang = (forced?: Lang): Lang => {
+  if (forced) return forced;
   try {
     const saved = localStorage.getItem("language");
     if (saved === "en" || saved === "fr") return saved;
@@ -18,22 +19,26 @@ const initialLang = (): Lang => {
 interface ShellProps {
   title: Record<Lang, string>;
   children: (lang: Lang) => React.ReactNode;
+  /** Langue d'ouverture imposée (ex. page Tunisie en français), même si le visiteur a choisi une autre langue ailleurs */
+  defaultLang?: Lang;
 }
 
-const Inner: React.FC<ShellProps> = ({ title, children }) => {
-  const [lang, setLang] = useState<Lang>(initialLang);
+const Inner: React.FC<ShellProps> = ({ title, children, defaultLang }) => {
+  const [lang, setLang] = useState<Lang>(() => initialLang(defaultLang));
+  // Avec une langue imposée, on n'enregistre le choix que si le visiteur clique sur FR/EN
+  const [userChose, setUserChose] = useState(!defaultLang);
   const { theme, toggleTheme } = useTheme();
   useGlossPointer();
 
   useEffect(() => {
     try {
-      localStorage.setItem("language", lang);
+      if (userChose) localStorage.setItem("language", lang);
     } catch {
       /* stockage indisponible */
     }
     document.documentElement.lang = lang;
     document.title = title[lang];
-  }, [lang, title]);
+  }, [lang, title, userChose]);
 
   const year = new Date().getFullYear();
 
@@ -53,7 +58,10 @@ const Inner: React.FC<ShellProps> = ({ title, children }) => {
               {lang === "fr" ? "Offres" : "Services"}
             </a>
             <button
-              onClick={() => setLang(lang === "en" ? "fr" : "en")}
+              onClick={() => {
+                setUserChose(true);
+                setLang(lang === "en" ? "fr" : "en");
+              }}
               className="nav-pill flex items-center gap-1 p-2 rounded-full text-sm font-semibold text-gray-500 dark:text-gray-400 hover:text-primary-500"
               aria-label={lang === "fr" ? "Switch to English" : "Passer en français"}
             >
