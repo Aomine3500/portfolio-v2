@@ -17,6 +17,7 @@ export default defineConfig({
         automatisation: path.resolve(__dirname, "automatisation-ia/index.html"),
         automatisationTunisie: path.resolve(__dirname, "automatisation-ia/tunisie/index.html"),
         confidentialite: path.resolve(__dirname, "confidentialite/index.html"),
+        demoOrangeGrove: path.resolve(__dirname, "demo/orange-grove/index.html"),
       },
     },
   },
