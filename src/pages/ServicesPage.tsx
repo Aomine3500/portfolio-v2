@@ -14,11 +14,14 @@ import {
   ArrowRight,
   MessageCircle,
   MapPin,
+  BookOpen,
 } from "lucide-react";
 import type { Lang } from "./Shell";
 
 const EMAIL = "ahmed.znouda@gmail.com";
 const D1_REPO = "https://github.com/Aomine3500/d1-assistant-devis-n8n";
+const D1_DOCS = `${D1_REPO}/tree/main/docs`;
+const D2_DOCS = "https://github.com/Aomine3500/d2-ai-real-estate-assistant-n8n/tree/main/docs";
 // Numéro WhatsApp au format international, sans + ni espaces
 const WHATSAPP = "21692258245";
 export const INTL_PAGE = "/automatisation-ia/";
@@ -113,7 +116,7 @@ const t = {
           "Calcule le devis à partir de votre catalogue de prix",
           "Prépare le devis PDF et le brouillon de réponse",
           "Vous demande validation en 1 clic (Telegram)",
-          "Relances automatiques et rapport du soir",
+          "Rattache les réponses du client à son dossier, et rapport du soir",
         ],
       },
       {
@@ -180,6 +183,16 @@ const t = {
     demoText:
       "Un artisan fictif reçoit des demandes de devis par e-mail. L'assistant extrait le besoin, calcule le prix depuis le catalogue, génère le PDF et prépare la réponse ; l'artisan valide sur son téléphone.",
     demoBtn: "Voir le code et la vidéo sur GitHub",
+    docsTitle: "Documentation livrée",
+    docsLead:
+      "Chaque projet est livré avec une documentation écrite : vous pouvez utiliser le système, le vérifier et le transmettre sans dépendre de moi. Les deux démos en sont des exemples réels.",
+    docs: [
+      { title: "Guide utilisateur", text: "Écrit pour la personne qui utilise le système chaque jour : comment il fonctionne, la routine quotidienne, ce que vous pouvez modifier vous-même, ce qu'il ne fait pas, et que faire si quelque chose semble anormal." },
+      { title: "Dossier technique de passation", text: "Pour la personne qui maintient le système : inventaire des workflows, description nœud par nœud, données stockées, identifiants nécessaires (jamais les secrets eux-mêmes), valeurs à configurer, gestion des erreurs et marche à suivre d'exploitation." },
+      { title: "Exports et coûts", text: "Vos workflows exportés en fichiers, le détail des coûts mensuels d'utilisation et les tests réalisés, pour tout vérifier et pouvoir déplacer le système ailleurs." },
+    ],
+    docsD1: "Documentation de l'Assistant devis IA (en anglais)",
+    docsD2: "Documentation de l'assistant immobilier IA (en anglais)",
     faqTitle: "Questions fréquentes",
     faq: [
       { q: "Combien coûtent les outils ?", a: "Avec la formule Clé en main, rien de plus : l'hébergement et les frais d'IA sont inclus. Avec la formule Sur vos comptes, vous les payez directement, en général 5 à 20 $ par mois pour une PME, et je vous aide à choisir l'option la moins chère." },
@@ -238,7 +251,7 @@ const t = {
           "Prices the quote from your own price list",
           "Prepares the PDF quote and the reply draft",
           "Asks for your approval in one tap (Telegram)",
-          "Automatic follow-ups and evening report",
+          "Links the client's replies to their file, and evening report",
         ],
       },
       {
@@ -305,6 +318,16 @@ const t = {
     demoText:
       "A fictional contractor receives quote requests by email. The assistant extracts the need, prices it from the catalog, generates the PDF and drafts the reply; the contractor approves from their phone.",
     demoBtn: "See the code and video on GitHub",
+    docsTitle: "Documentation delivered",
+    docsLead:
+      "Every project is delivered with written documentation, so you can use, check and hand over the system without depending on me. The two demos are real examples.",
+    docs: [
+      { title: "User Guide", text: "Written for the person who uses the system every day: how it works, the daily routine, what you can change yourself, what it does not do, and what to do if something looks wrong." },
+      { title: "Technical Handover", text: "For whoever maintains the system: workflow inventory, node-by-node reference, data stores, required credentials (never the secrets themselves), configuration values, error handling and an operations runbook." },
+      { title: "Exports and costs", text: "Your workflows exported as files, the detailed monthly running costs and the tests that were run, so you can check everything and move the system elsewhere." },
+    ],
+    docsD1: "AI Quote Assistant documentation",
+    docsD2: "AI Real Estate Assistant documentation",
     faqTitle: "FAQ",
     faq: [
       { q: "How much do the tools cost?", a: "With the Fully managed plan, nothing extra: hosting and AI fees are included. With the On your accounts plan, you pay them directly, usually $5 to $20 per month for a small business, and I help you pick the cheapest option." },
@@ -326,7 +349,7 @@ const tn = {
   fr: {
     kicker: "Automatisation IA pour PME en Tunisie",
     cta: "Discuter sur WhatsApp",
-    prices: ["1 200 DT", "1 400 DT", "1 500 DT", "2 000 DT"],
+    prices: ["1 000 DT", "1 200 DT", "1 500 DT", "1 800 DT"],
     subPrices: { managed: ["250 DT", "450 DT"], client: ["200 DT", "400 DT"] },
     clientText: "Le système tourne sur vos propres comptes (serveur, IA) : vous payez ces frais directement, en général 15 à 60 DT par mois.",
     firstStep: {
@@ -347,7 +370,7 @@ const tn = {
   en: {
     kicker: "AI automation for small businesses in Tunisia",
     cta: "Chat on WhatsApp",
-    prices: ["1,200 TND", "1,400 TND", "1,500 TND", "2,000 TND"],
+    prices: ["1,000 TND", "1,200 TND", "1,500 TND", "1,800 TND"],
     subPrices: { managed: ["250 TND", "450 TND"], client: ["200 TND", "400 TND"] },
     clientText: "The system runs on your own accounts (server, AI): you pay those fees directly, usually 15 to 60 TND per month.",
     firstStep: {
@@ -593,6 +616,31 @@ const Services: React.FC<{ lang: Lang; region?: Region }> = ({ lang, region = "i
             <a href={D1_REPO} target="_blank" rel="noopener noreferrer" className="btn-gradient inline-flex items-center justify-center gap-2 px-7 py-4">
               <Github size={18} /> {c.demoBtn}
             </a>
+          </div>
+
+          {/* Documentation livrée */}
+          <div id="documentation" className="mt-16">
+            <h2 className="text-2xl md:text-3xl font-bold mb-3">{c.docsTitle}</h2>
+            <p className="text-gray-600 dark:text-gray-300 max-w-3xl mb-8">{c.docsLead}</p>
+            <div className="grid md:grid-cols-3 gap-6">
+              {c.docs.map((d, i) => (
+                <div key={d.title} className="card p-7">
+                  <span className="w-10 h-10 rounded-full bg-primary-500/15 text-primary-500 flex items-center justify-center mb-4">
+                    {[<BookOpen size={22} />, <Wrench size={22} />, <Github size={22} />][i]}
+                  </span>
+                  <h3 className="text-lg font-bold mb-2">{d.title}</h3>
+                  <p className="text-gray-600 dark:text-gray-400">{d.text}</p>
+                </div>
+              ))}
+            </div>
+            <div className="mt-6 flex flex-col sm:flex-row gap-3 sm:gap-8 text-sm font-semibold">
+              <a href={D1_DOCS} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-primary-500 hover:underline">
+                {c.docsD1} <ArrowRight size={14} />
+              </a>
+              <a href={D2_DOCS} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-primary-500 hover:underline">
+                {c.docsD2} <ArrowRight size={14} />
+              </a>
+            </div>
           </div>
         </div>
       </section>
