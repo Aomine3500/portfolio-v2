@@ -22,6 +22,7 @@ const EMAIL = "ahmed.znouda@gmail.com";
 const D1_REPO = "https://github.com/Aomine3500/d1-assistant-devis-n8n";
 const D1_DOCS = `${D1_REPO}/tree/main/docs`;
 const D2_DOCS = "https://github.com/Aomine3500/d2-ai-real-estate-assistant-n8n/tree/main/docs";
+const D1_CASE_STUDY = "/case-studies/ai-quote-assistant.pdf";
 // Numéro WhatsApp au format international, sans + ni espaces
 const WHATSAPP = "21692258245";
 export const INTL_PAGE = "/automatisation-ia/";
@@ -191,6 +192,7 @@ const t = {
       { title: "Dossier technique de passation", text: "Pour la personne qui maintient le système : inventaire des workflows, description nœud par nœud, données stockées, identifiants nécessaires (jamais les secrets eux-mêmes), valeurs à configurer, gestion des erreurs et marche à suivre d'exploitation." },
       { title: "Exports et coûts", text: "Vos workflows exportés en fichiers, le détail des coûts mensuels d'utilisation et les tests réalisés, pour tout vérifier et pouvoir déplacer le système ailleurs." },
     ],
+    caseD1: "Étude de cas : Assistant devis IA (PDF, en anglais)",
     docsD1: "Documentation de l'Assistant devis IA (en anglais)",
     docsD2: "Documentation de l'assistant immobilier IA (en anglais)",
     faqTitle: "Questions fréquentes",
@@ -326,6 +328,7 @@ const t = {
       { title: "Technical Handover", text: "For whoever maintains the system: workflow inventory, node-by-node reference, data stores, required credentials (never the secrets themselves), configuration values, error handling and an operations runbook." },
       { title: "Exports and costs", text: "Your workflows exported as files, the detailed monthly running costs and the tests that were run, so you can check everything and move the system elsewhere." },
     ],
+    caseD1: "Case study: AI Quote Assistant (PDF)",
     docsD1: "AI Quote Assistant documentation",
     docsD2: "AI Real Estate Assistant documentation",
     faqTitle: "FAQ",
@@ -633,7 +636,10 @@ const Services: React.FC<{ lang: Lang; region?: Region }> = ({ lang, region = "i
                 </div>
               ))}
             </div>
-            <div className="mt-6 flex flex-col sm:flex-row gap-3 sm:gap-8 text-sm font-semibold">
+            <div className="mt-6 flex flex-col sm:flex-row gap-3 sm:gap-8 sm:flex-wrap text-sm font-semibold">
+              <a href={D1_CASE_STUDY} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-primary-500 hover:underline">
+                {c.caseD1} <ArrowRight size={14} />
+              </a>
               <a href={D1_DOCS} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-primary-500 hover:underline">
                 {c.docsD1} <ArrowRight size={14} />
               </a>
