@@ -1,10 +1,8 @@
 import React from 'react';
-import { GraduationCap, MapPin, Calendar, Award, BadgeCheck, ExternalLink, Sparkles } from 'lucide-react';
+import { GraduationCap, MapPin, Calendar, Award, Sparkles } from 'lucide-react';
 import { Certification, Education, UIContent } from '../types';
 import { motion } from 'framer-motion';
-
-// Hidden until the AI courses are finished; flip to true to show the block again.
-const SHOW_CERTIFICATIONS = false;
+import CertificationGallery from './CertificationGallery';
 
 interface EducationProps {
   education: Education[];
@@ -13,9 +11,6 @@ interface EducationProps {
 }
 
 const EducationComponent: React.FC<EducationProps> = ({ education, certifications, ui }) => {
-  const featured = certifications.filter(c => c.featured);
-  const others = certifications.filter(c => !c.featured);
-
   return (
     <section id="education" className="py-24 section-alt relative overflow-hidden">
       <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-primary-500/10 rounded-full blur-[150px] pointer-events-none" />
@@ -28,7 +23,7 @@ const EducationComponent: React.FC<EducationProps> = ({ education, certification
             viewport={{ once: true }}
             className="section-title"
           >
-            Education & Certifications
+            {ui.title}
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -61,7 +56,7 @@ const EducationComponent: React.FC<EducationProps> = ({ education, certification
           )}
 
           {/* AI & continuous learning certificates */}
-          {SHOW_CERTIFICATIONS && certifications.length > 0 && (
+          {certifications.length > 0 && (
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -76,48 +71,7 @@ const EducationComponent: React.FC<EducationProps> = ({ education, certification
                 <p className="section-subtitle">{ui.certsSubtitle}</p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
-                {featured.map((cert) => (
-                  <div key={cert.id} className="card rounded-2xl p-6 flex flex-col">
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className="w-10 h-10 icon-chip flex-shrink-0">
-                        <BadgeCheck size={20} />
-                      </div>
-                      <div className="text-xs leading-tight">
-                        <div className="font-bold text-gray-900 dark:text-white">{cert.issuer}</div>
-                        <div className="text-gray-500 dark:text-gray-400">via {cert.platform} · {cert.date}</div>
-                      </div>
-                    </div>
-                    <h4 className="font-semibold text-gray-900 dark:text-white mb-5 flex-1">{cert.title}</h4>
-                    <a
-                      href={cert.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-outline self-start inline-flex items-center gap-1.5 px-4 py-1.5 text-xs"
-                    >
-                      {ui.verifyBtn}
-                      <ExternalLink size={12} />
-                    </a>
-                  </div>
-                ))}
-              </div>
-
-              <div className="flex flex-wrap justify-center gap-3">
-                {others.map((cert) => (
-                  <a
-                    key={cert.id}
-                    href={cert.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="card rounded-full px-4 py-2 inline-flex items-center gap-2 text-xs text-gray-600 dark:text-gray-300 hover:text-primary-500 dark:hover:text-white"
-                  >
-                    <span className="font-bold text-emerald-600 dark:text-emerald-400">{cert.issuer}</span>
-                    <span>{cert.title}</span>
-                    {cert.hours && <span className="text-gray-400 dark:text-gray-500">· {cert.hours}</span>}
-                    <ExternalLink size={11} className="opacity-60" />
-                  </a>
-                ))}
-              </div>
+              <CertificationGallery certifications={certifications} ui={ui} />
             </motion.div>
           )}
         </div>

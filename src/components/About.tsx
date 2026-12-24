@@ -55,7 +55,7 @@ const About: React.FC<AboutProps> = ({ data, ui }) => {
               {data.about}
             </p>
             <a href="#contact" className="btn-gradient inline-flex items-center gap-2 px-7 py-3">
-              Hire Me
+              {ui.ctaBtn}
               <ArrowRight size={16} />
             </a>
           </motion.div>
@@ -91,10 +91,10 @@ const About: React.FC<AboutProps> = ({ data, ui }) => {
           className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8"
         >
           {[
-            { value: '8+', label: 'Years Experience' },
-            { value: '20+', label: 'Projects Completed' },
-            { value: '10+', label: 'Technologies' },
-            { value: '100%', label: 'Dedication' },
+            { value: '8+', label: ui.stats.years },
+            { value: '20+', label: ui.stats.projects },
+            { value: '10+', label: ui.stats.technologies },
+            { value: '100%', label: ui.stats.dedication },
           ].map((stat, index) => (
             <div key={index} className="text-center p-6 rounded-2xl card">
               <div className="text-3xl md:text-4xl font-extrabold text-gradient mb-2 inline-block">{stat.value}</div>

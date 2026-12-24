@@ -1,7 +1,7 @@
 import { AppContent } from '../types';
 
 const PROFILE_IMAGE_URL = "/portfolio_photo.jpg";
-const GAZTRACK_IMAGE_URL = "/gaztrack/gaztrack-pro-card.jpg";
+const GAZTRACK_IMAGE_URL = "/gaztrack/dashboard-card.jpg";
 
 const contactInfoBase = {
   phone: ["+216 92 258 245", "+216 55 318 929"],
@@ -143,13 +143,85 @@ export const content: { en: AppContent; fr: AppContent } = {
       }
     ],
     certifications: [
-      { id: 1, title: "Vibe Coding with Claude Code", issuer: "Scrimba", platform: "Coursera", date: "Oct 2026", url: "https://coursera.org/verify/D1B7ETNZGMEB", featured: true },
-      { id: 2, title: "AI for Brainstorming and Planning", issuer: "Google", platform: "Coursera", date: "Jul 2026", url: "https://coursera.org/verify/9O5WTKWYRGCI", featured: true },
-      { id: 3, title: "AI Fundamentals", issuer: "Google", platform: "Coursera", date: "Jul 2026", url: "https://coursera.org/verify/1CXPUUDKAI1J", featured: true },
-      { id: 4, title: "Introduction to Python for Developers", issuer: "DataCamp", platform: "DataCamp", date: "Apr 2026", hours: "3h", url: "/certificates/datacamp-python-for-developers.pdf" },
-      { id: 5, title: "Understanding Machine Learning", issuer: "DataCamp", platform: "DataCamp", date: "Apr 2026", hours: "2h", url: "/certificates/datacamp-understanding-machine-learning.pdf" },
-      { id: 6, title: "Introduction to AI for Work", issuer: "DataCamp", platform: "DataCamp", date: "Apr 2026", hours: "2h", url: "/certificates/datacamp-ai-for-work.pdf" },
-      { id: 7, title: "Understanding ChatGPT", issuer: "DataCamp", platform: "DataCamp", date: "Apr 2026", hours: "1h", url: "/certificates/datacamp-understanding-chatgpt.pdf" }
+      {
+        id: 1,
+        title: "Google AI Essentials",
+        issuer: "Google",
+        platform: "Coursera",
+        date: "Nov 2026",
+        image: "/certifications/google-ai-essentials.jpg",
+        url: "https://coursera.org/verify/specialization/UUPSUOFW6NZE",
+        description: "Five-course Google program: generative AI basics, productivity with AI tools, prompt writing, and responsible use of AI."
+      },
+      {
+        id: 2,
+        title: "Claude Code in Action",
+        issuer: "Anthropic",
+        platform: "Claude Academy",
+        date: "Dec 2026",
+        image: "/certifications/claude-code-in-action.jpg",
+        url: "https://academy.claude.com/verify/c59645c0e20b5114063aec0bd816bbd5",
+        description: "Using Claude Code on real development work: permission modes, hooks that enforce project rules, GitHub automation, and checking the results."
+      },
+      {
+        id: 3,
+        title: "AI Python for Beginners",
+        issuer: "DeepLearning.AI",
+        platform: "Coursera",
+        date: "Dec 2026",
+        image: "/certifications/ai-python-for-beginners.jpg",
+        url: "https://coursera.org/verify/BIVQPHZPU1FI",
+        description: "Taught by Andrew Ng: automating tasks in Python, working with your own data and documents, and calling APIs and AI models from code."
+      },
+      {
+        id: 4,
+        title: "Crash Course on Python",
+        issuer: "Google",
+        platform: "Coursera",
+        date: "Nov 2026",
+        image: "/certifications/crash-course-on-python.jpg",
+        url: "https://coursera.org/verify/CIP3II3XSMVS",
+        description: "Python for automation: functions, loops, strings, lists, dictionaries and objects. First course of Google's IT Automation with Python program."
+      },
+      {
+        id: 5,
+        title: "Vibe Coding with Claude Code",
+        issuer: "Scrimba",
+        platform: "Coursera",
+        date: "Oct 2026",
+        image: "/certifications/vibe-coding-claude-code.jpg",
+        url: "https://coursera.org/verify/D1B7ETNZGMEB",
+        description: "Building AI-assisted development workflows with hooks, slash commands and agents, and connecting Claude Code to other systems through MCP."
+      },
+      {
+        id: 6,
+        title: "AI Fluency: Framework and Foundations",
+        issuer: "Anthropic",
+        platform: "Claude Academy",
+        date: "Oct 2026",
+        image: "/certifications/ai-fluency.jpg",
+        url: "https://academy.claude.com/verify/23432fe5f92b710412c6ecc4b52385a2",
+        description: "A method for working well with AI: what to delegate, how to describe the need, how to judge the answers, and how to stay accountable for the result."
+      },
+      {
+        id: 7,
+        title: "AI Capabilities and Limitations",
+        issuer: "Anthropic",
+        platform: "Claude Academy",
+        date: "Oct 2026",
+        image: "/certifications/ai-capabilities-limitations.jpg",
+        url: "https://academy.claude.com/verify/f5bc04a13694a4cab1ac3ddf9ea5bd76",
+        description: "How generative AI models behave and why: what they do reliably, where they go wrong, and how to correct an unexpected answer."
+      },
+      {
+        id: 8,
+        title: "Understanding Machine Learning",
+        issuer: "DataCamp",
+        platform: "DataCamp",
+        date: "Apr 2026",
+        image: "/certifications/understanding-machine-learning.jpg",
+        description: "The concepts behind machine learning: what it is, the main types of models, an introduction to deep learning, and its limits."
+      }
     ],
     skillCategories: [
       {
@@ -228,8 +300,7 @@ export const content: { en: AppContent; fr: AppContent } = {
         title: "Balance Management System",
         description: "An industrial application developed for BONNA Tunisia to manage weighing scales and integration with the central ERP system.",
         techStack: ["WinDev", "SQL Server", "Serial Port Comm"],
-        type: "Desktop",
-        image: "https://picsum.photos/id/2/600/400"
+        type: "Desktop"
       },
       {
         id: 3,
@@ -238,7 +309,7 @@ export const content: { en: AppContent; fr: AppContent } = {
         techStack: ["Flutter", "Dart", "Firebase", "AI Voice", "LLM Orchestration"],
         type: "Mobile",
         types: ["Mobile"],
-        image: "/mindscreen/icon.png",
+        image: "/mindscreen/logo.png",
         sourceUrl: "https://github.com/Aomine3500/mind_suite",
         websiteUrl: "https://mind-screen.com/",
         playStoreUrl: "https://play.google.com/store/apps/details?id=com.mindscreen.app"
@@ -253,7 +324,16 @@ export const content: { en: AppContent; fr: AppContent } = {
         { name: 'Education', href: '#education', id: 'education' },
         { name: 'Contact', href: '#contact', id: 'contact' },
       ],
+      common: {
+        pageTitle: "Ahmed Znouda - Software Developer",
+        home: "Home",
+        hireMe: "Hire Me",
+        toggleTheme: "Toggle theme",
+        toggleMenu: "Toggle menu",
+        backToTop: "Back to top",
+      },
       hero: {
+        greeting: "Hi, I'm",
         headline: "Scalable Software & Intelligent Automation for the Modern Enterprise.",
         contactBtn: "Book Your Free Solution Audit",
         downloadBtn: "Download CV",
@@ -263,6 +343,8 @@ export const content: { en: AppContent; fr: AppContent } = {
       },
       about: {
         title: "About Me",
+        ctaBtn: "Hire Me",
+        stats: { years: "Years Experience", projects: "Projects Completed", technologies: "Technologies", dedication: "Dedication" },
         cards: {
           frontend: { title: "Frontend", desc: "ReactJS, Flutter, TypeScript" },
           backend: { title: "Backend", desc: "NodeJS, MongoDB, SQL" },
@@ -276,12 +358,12 @@ export const content: { en: AppContent; fr: AppContent } = {
         currentBadge: "Current"
       },
       skills: {
-        title: "Technical Skills",
+        title: "My Skills",
         subtitle: "Technologies and tools I work with",
         searchPlaceholder: "Search a skill (e.g., React, SQL)..."
       },
       projects: {
-        title: "Featured Projects",
+        title: "My Portfolio",
         subtitle: "Highlights from my development portfolio",
         sourceBtn: "Source",
         demoBtn: "Demo",
@@ -297,12 +379,15 @@ export const content: { en: AppContent; fr: AppContent } = {
         title: "Education & Certifications",
         subtitle: "Academic background and professional development",
         badge: "Academic Path",
-        certsTitle: "AI & Continuous Learning",
-        certsSubtitle: "Recent short courses that keep my AI and Python skills current",
-        verifyBtn: "Verify"
+        certsTitle: "AI & Python Certifications",
+        certsSubtitle: "Recent courses that keep my AI and Python skills current. Select a certificate to enlarge it.",
+        verifyBtn: "Verify the certificate",
+        certsPrev: "Previous certificates",
+        certsNext: "Next certificates",
+        certsClose: "Close"
       },
       contact: {
-        title: "Let's Work Together",
+        title: "Contact Me",
         subtitle: "Ready to transform your business with scalable software and intelligent automation? Book a free 30-minute Solution Audit — we'll identify high-impact automation opportunities and map out a roadmap for your enterprise.",
         phoneLabel: "Phone",
         emailLabel: "Email",
@@ -314,6 +399,21 @@ export const content: { en: AppContent; fr: AppContent } = {
         sendBtn: "Send Message",
         sendingBtn: "Sending...",
         sentBtn: "Message Sent!",
+        errorBtn: "Error",
+        socialTitle: "Social Connect",
+        copy: "Copy",
+        copied: "Copied!",
+        namePlaceholder: "Your Name",
+        emailPlaceholder: "name@example.com",
+        messagePlaceholder: "Tell me about your project...",
+        errors: {
+          wait: "Please wait {s}s before sending another message.",
+          nameTooLong: "Name is too long.",
+          messageTooLong: "Message is too long. Please keep it under 2000 characters.",
+          empty: "Message cannot be empty after sanitization.",
+          config: "Email system configuration is missing.",
+          sendFailed: "Failed to send. Please try again later.",
+        },
         footer: "All rights reserved."
       },
       gaztrackPro: {
@@ -475,7 +575,7 @@ export const content: { en: AppContent; fr: AppContent } = {
         id: 2,
         degree: "Master en Systèmes Pervasifs",
         institution: "FST (Faculté des Sciences de Tunis)",
-        location: "Tunis, Tunisia",
+        location: "Tunis, Tunisie",
         period: "Sept 2013 - Oct 2015",
         details: "1ère année complétée, interrompue en 2ème année."
       },
@@ -505,13 +605,85 @@ export const content: { en: AppContent; fr: AppContent } = {
       }
     ],
     certifications: [
-      { id: 1, title: "Vibe Coding with Claude Code", issuer: "Scrimba", platform: "Coursera", date: "Oct. 2026", url: "https://coursera.org/verify/D1B7ETNZGMEB", featured: true },
-      { id: 2, title: "AI for Brainstorming and Planning", issuer: "Google", platform: "Coursera", date: "Juil. 2026", url: "https://coursera.org/verify/9O5WTKWYRGCI", featured: true },
-      { id: 3, title: "AI Fundamentals", issuer: "Google", platform: "Coursera", date: "Juil. 2026", url: "https://coursera.org/verify/1CXPUUDKAI1J", featured: true },
-      { id: 4, title: "Introduction to Python for Developers", issuer: "DataCamp", platform: "DataCamp", date: "Avr. 2026", hours: "3h", url: "/certificates/datacamp-python-for-developers.pdf" },
-      { id: 5, title: "Understanding Machine Learning", issuer: "DataCamp", platform: "DataCamp", date: "Avr. 2026", hours: "2h", url: "/certificates/datacamp-understanding-machine-learning.pdf" },
-      { id: 6, title: "Introduction to AI for Work", issuer: "DataCamp", platform: "DataCamp", date: "Avr. 2026", hours: "2h", url: "/certificates/datacamp-ai-for-work.pdf" },
-      { id: 7, title: "Understanding ChatGPT", issuer: "DataCamp", platform: "DataCamp", date: "Avr. 2026", hours: "1h", url: "/certificates/datacamp-understanding-chatgpt.pdf" }
+      {
+        id: 1,
+        title: "Google AI Essentials",
+        issuer: "Google",
+        platform: "Coursera",
+        date: "Nov. 2026",
+        image: "/certifications/google-ai-essentials.jpg",
+        url: "https://coursera.org/verify/specialization/UUPSUOFW6NZE",
+        description: "Programme Google en cinq cours : bases de l'IA générative, productivité avec les outils d'IA, rédaction de prompts et usage responsable de l'IA."
+      },
+      {
+        id: 2,
+        title: "Claude Code in Action",
+        issuer: "Anthropic",
+        platform: "Claude Academy",
+        date: "Déc. 2026",
+        image: "/certifications/claude-code-in-action.jpg",
+        url: "https://academy.claude.com/verify/c59645c0e20b5114063aec0bd816bbd5",
+        description: "Utiliser Claude Code sur de vrais développements : modes d'autorisation, hooks qui font respecter les règles du projet, automatisation GitHub et vérification des résultats."
+      },
+      {
+        id: 3,
+        title: "AI Python for Beginners",
+        issuer: "DeepLearning.AI",
+        platform: "Coursera",
+        date: "Déc. 2026",
+        image: "/certifications/ai-python-for-beginners.jpg",
+        url: "https://coursera.org/verify/BIVQPHZPU1FI",
+        description: "Cours d'Andrew Ng : automatiser des tâches en Python, exploiter ses propres données et documents, et appeler des API et des modèles d'IA depuis le code."
+      },
+      {
+        id: 4,
+        title: "Crash Course on Python",
+        issuer: "Google",
+        platform: "Coursera",
+        date: "Nov. 2026",
+        image: "/certifications/crash-course-on-python.jpg",
+        url: "https://coursera.org/verify/CIP3II3XSMVS",
+        description: "Python pour l'automatisation : fonctions, boucles, chaînes, listes, dictionnaires et objets. Premier cours du programme Google IT Automation with Python."
+      },
+      {
+        id: 5,
+        title: "Vibe Coding with Claude Code",
+        issuer: "Scrimba",
+        platform: "Coursera",
+        date: "Oct. 2026",
+        image: "/certifications/vibe-coding-claude-code.jpg",
+        url: "https://coursera.org/verify/D1B7ETNZGMEB",
+        description: "Construire des workflows de développement assistés par l'IA avec hooks, commandes et agents, et relier Claude Code à d'autres systèmes via MCP."
+      },
+      {
+        id: 6,
+        title: "AI Fluency: Framework and Foundations",
+        issuer: "Anthropic",
+        platform: "Claude Academy",
+        date: "Oct. 2026",
+        image: "/certifications/ai-fluency.jpg",
+        url: "https://academy.claude.com/verify/23432fe5f92b710412c6ecc4b52385a2",
+        description: "Une méthode pour bien travailler avec l'IA : quoi déléguer, comment décrire le besoin, comment évaluer les réponses et rester responsable du résultat."
+      },
+      {
+        id: 7,
+        title: "AI Capabilities and Limitations",
+        issuer: "Anthropic",
+        platform: "Claude Academy",
+        date: "Oct. 2026",
+        image: "/certifications/ai-capabilities-limitations.jpg",
+        url: "https://academy.claude.com/verify/f5bc04a13694a4cab1ac3ddf9ea5bd76",
+        description: "Comment se comportent les modèles d'IA générative et pourquoi : ce qu'ils font de façon fiable, où ils se trompent et comment corriger une réponse inattendue."
+      },
+      {
+        id: 8,
+        title: "Understanding Machine Learning",
+        issuer: "DataCamp",
+        platform: "DataCamp",
+        date: "Avr. 2026",
+        image: "/certifications/understanding-machine-learning.jpg",
+        description: "Les concepts du machine learning : définition, principaux types de modèles, introduction au deep learning et limites."
+      }
     ],
     skillCategories: [
       {
@@ -590,8 +762,7 @@ export const content: { en: AppContent; fr: AppContent } = {
         title: "Système de Gestion de Balance",
         description: "Une application industrielle développée pour BONNA Tunisia afin de gérer les ponts-bascules et l'intégration avec le système ERP central.",
         techStack: ["WinDev", "SQL Server", "Comm Port Série"],
-        type: "Desktop",
-        image: "https://picsum.photos/id/2/600/400"
+        type: "Desktop"
       },
       {
         id: 3,
@@ -600,7 +771,7 @@ export const content: { en: AppContent; fr: AppContent } = {
         techStack: ["Flutter", "Dart", "Firebase", "IA Vocale", "Orchestration LLM"],
         type: "Mobile",
         types: ["Mobile"],
-        image: "/mindscreen/icon.png",
+        image: "/mindscreen/logo.png",
         sourceUrl: "https://github.com/Aomine3500/mind_suite",
         websiteUrl: "https://mind-screen.com/",
         playStoreUrl: "https://play.google.com/store/apps/details?id=com.mindscreen.app"
@@ -615,7 +786,16 @@ export const content: { en: AppContent; fr: AppContent } = {
         { name: 'Éducation', href: '#education', id: 'education' },
         { name: 'Contact', href: '#contact', id: 'contact' },
       ],
+      common: {
+        pageTitle: "Ahmed Znouda - Développeur logiciel",
+        home: "Accueil",
+        hireMe: "Me contacter",
+        toggleTheme: "Changer de thème",
+        toggleMenu: "Ouvrir ou fermer le menu",
+        backToTop: "Retour en haut",
+      },
       hero: {
+        greeting: "Je suis",
         headline: "Logiciels Scalables & Automatisation Intelligente pour l'Entreprise Moderne.",
         contactBtn: "Réserver Votre Audit Solution Gratuit",
         downloadBtn: "Télécharger CV",
@@ -625,6 +805,8 @@ export const content: { en: AppContent; fr: AppContent } = {
       },
       about: {
         title: "À propos de moi",
+        ctaBtn: "Me contacter",
+        stats: { years: "Ans d'expérience", projects: "Projets réalisés", technologies: "Technologies", dedication: "Engagement" },
         cards: {
           frontend: { title: "Frontend", desc: "ReactJS, Flutter, TypeScript" },
           backend: { title: "Backend", desc: "NodeJS, MongoDB, SQL" },
@@ -659,9 +841,12 @@ export const content: { en: AppContent; fr: AppContent } = {
         title: "Éducation & Certifications",
         subtitle: "Parcours académique et développement professionnel",
         badge: "Parcours Académique",
-        certsTitle: "IA & Formation Continue",
-        certsSubtitle: "Formations courtes récentes pour garder mes compétences en IA et Python à jour",
-        verifyBtn: "Vérifier"
+        certsTitle: "Certifications IA & Python",
+        certsSubtitle: "Des formations récentes pour garder mes compétences en IA et Python à jour. Cliquez sur un certificat pour l'agrandir.",
+        verifyBtn: "Vérifier le certificat",
+        certsPrev: "Certificats précédents",
+        certsNext: "Certificats suivants",
+        certsClose: "Fermer"
       },
       contact: {
         title: "Travaillons Ensemble",
@@ -676,6 +861,21 @@ export const content: { en: AppContent; fr: AppContent } = {
         sendBtn: "Envoyer",
         sendingBtn: "Envoi...",
         sentBtn: "Envoyé !",
+        errorBtn: "Erreur",
+        socialTitle: "Réseaux sociaux",
+        copy: "Copier",
+        copied: "Copié !",
+        namePlaceholder: "Votre nom",
+        emailPlaceholder: "nom@exemple.com",
+        messagePlaceholder: "Parlez-moi de votre projet...",
+        errors: {
+          wait: "Veuillez patienter {s} s avant d'envoyer un autre message.",
+          nameTooLong: "Le nom est trop long.",
+          messageTooLong: "Le message est trop long. Limitez-le à 2000 caractères.",
+          empty: "Le message est vide une fois les liens et balises retirés.",
+          config: "La configuration de l'envoi d'e-mails est manquante.",
+          sendFailed: "L'envoi a échoué. Veuillez réessayer plus tard.",
+        },
         footer: "Tous droits réservés."
       },
       gaztrackPro: {
@@ -701,7 +901,7 @@ export const content: { en: AppContent; fr: AppContent } = {
         backBtn: "Retour au Portfolio",
         tagline: "Triage en Santé Mentale Piloté par l'IA — La Science Clinique Rencontre l'Automatisation Intelligente.",
         description: [
-          "Mind Screen est un outil de dépistage en santé mentale piloté par l'IA qui s'appuie sur les protocoles cliniques PHQ-9 et GAD-7 pour fournir un triage initial automatisé et une orientation médicale intelligente — apportant l'automatisation de décision enterprise au domaine de la santé mentale.",
+          "Mind Screen est un outil de dépistage en santé mentale piloté par l'IA qui s'appuie sur les protocoles cliniques PHQ-9 et GAD-7 pour fournir un triage initial automatisé et une orientation médicale intelligente — apportant l'automatisation des décisions de niveau entreprise au domaine de la santé mentale.",
           "Au lieu de formulaires impersonnels, l'utilisateur engage un dialogue naturel avec un assistant vocal IA orchestré par LLM. Le système conduit des évaluations structurées, interprète les résultats par rapport aux seuils cliniques validés, et oriente automatiquement les utilisateurs vers les parcours de soins appropriés — sans intervention humaine dans la boucle de triage."
         ],
         comingSoon: "Bientôt disponible",

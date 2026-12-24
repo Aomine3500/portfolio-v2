@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ExternalLink, Github, Layout, Smartphone, Laptop, Globe, Play } from 'lucide-react';
+import { ExternalLink, Github, Layout, Smartphone, Laptop, Globe, Play, Scale, Database, ArrowRight } from 'lucide-react';
 import { Project, UIContent } from '../types';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Language } from '../App';
@@ -13,6 +13,33 @@ interface ProjectsProps {
   language: Language;
   onRequestDemo: (message: string) => void;
 }
+
+// Projects that open a detail view on click
+const DETAILED_PROJECTS = ['Gaztrack Pro', 'Mind Screen'];
+
+// Thumbnail for the project without a screenshot: weighing scale -> app -> ERP
+const IntegrationDiagram: React.FC<{ language: Language }> = ({ language }) => {
+  const steps = [
+    { icon: Scale, label: language === 'fr' ? 'Balance' : 'Scale' },
+    { icon: Laptop, label: 'WinDev' },
+    { icon: Database, label: 'ERP' },
+  ];
+  return (
+    <div className="w-full h-full flex items-center justify-center gap-3 pt-6 bg-gradient-to-br from-blue-50 via-white to-violet-100">
+      {steps.map(({ icon: Icon, label }, i) => (
+        <React.Fragment key={label}>
+          {i > 0 && <ArrowRight size={18} className="mb-6 text-gray-500" aria-hidden="true" />}
+          <div className="flex flex-col items-center gap-2">
+            <div className="w-14 h-14 rounded-xl bg-white border border-primary-200 text-primary-600 flex items-center justify-center shadow-sm">
+              <Icon size={26} aria-hidden="true" />
+            </div>
+            <span className="text-xs font-semibold leading-4 text-gray-700">{label}</span>
+          </div>
+        </React.Fragment>
+      ))}
+    </div>
+  );
+};
 
 const Projects: React.FC<ProjectsProps> = ({ projects, ui, language, onRequestDemo }) => {
   const [filter, setFilter] = useState<string>('all');
@@ -52,7 +79,7 @@ const Projects: React.FC<ProjectsProps> = ({ projects, ui, language, onRequestDe
             viewport={{ once: true }}
             className="section-title"
           >
-            My Portfolio
+            {ui.title}
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -86,10 +113,8 @@ const Projects: React.FC<ProjectsProps> = ({ projects, ui, language, onRequestDe
 
         <motion.div
           layout
-          className="flex flex-row overflow-x-auto pb-12 gap-8 px-4 lg:px-8 snap-x snap-mandatory scrollbar-hide scroll-smooth"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8 max-w-md md:max-w-none mx-auto"
         >
-          {/* Spacer pour un centrage parfait et résilient */}
-          <div className="m-auto flex-shrink-0" />
           <AnimatePresence mode="popLayout">
             {sortedProjects.map((project) => (
               <motion.div
@@ -99,21 +124,19 @@ const Projects: React.FC<ProjectsProps> = ({ projects, ui, language, onRequestDe
                 animate={{ opacity: 1, scale: 1, x: 0 }}
                 exit={{ opacity: 0, scale: 0.9, x: -20 }}
                 transition={{ duration: 0.4 }}
-                className="group rounded-2xl card overflow-hidden transition-all duration-500 flex flex-col cursor-pointer flex-shrink-0 snap-center w-[82vw] sm:w-[350px] md:w-[420px] h-[520px]"
+                className={`group rounded-2xl card overflow-hidden flex flex-col ${DETAILED_PROJECTS.includes(project.title) ? 'cursor-pointer' : ''}`}
                 onClick={() => {
-                  if (project.title === 'Gaztrack Pro') setSelectedProject('Gaztrack Pro');
-                  if (project.title === 'Mind Screen') setSelectedProject('Mind Screen');
+                  if (DETAILED_PROJECTS.includes(project.title)) setSelectedProject(project.title);
                 }}
               >
                 {project.title === 'Mind Screen' ? (
                   /* ── Special Mind Screen card ── */
                   <>
-                    <div className="relative h-60 rounded-t-2xl overflow-hidden bg-gradient-to-br from-blue-50 via-violet-50 to-pink-50 dark:from-primary-900/30 dark:via-navy-700 dark:to-accent-700/20 flex items-center justify-center">
-                      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.15)_0%,transparent_70%)]" />
+                    <div className="relative aspect-video flex-shrink-0 rounded-t-2xl overflow-hidden bg-gradient-to-br from-blue-50 via-white to-violet-100 flex items-center justify-center">
                       <motion.img
                         src={project.image}
                         alt={project.title}
-                        className="w-44 h-44 object-contain drop-shadow-2xl"
+                        className="h-[62%] w-auto object-contain"
                         whileHover={{ scale: 1.08 }}
                         transition={{ type: 'spring', stiffness: 300 }}
                       />
@@ -123,15 +146,8 @@ const Projects: React.FC<ProjectsProps> = ({ projects, ui, language, onRequestDe
                           <span key={t} className="gloss px-3 py-1 rounded-full text-xs font-bold text-white bg-primary-500/90">{t}</span>
                         ))}
                       </div>
-                      {/* In Development badge */}
-                      <div className="absolute bottom-4 left-1/2 -translate-x-1/2">
-                        <span className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-primary-500 via-violet-500 to-accent-500 text-white text-xs font-bold shadow-lg shadow-primary-500/30 whitespace-nowrap">
-                          <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                          Android — {mindScreenUi.androidAvailable}
-                        </span>
-                      </div>
                     </div>
-                    <div className="p-8 flex flex-col flex-1 rounded-b-2xl">
+                    <div className="p-6 xl:p-8 flex flex-col flex-1 rounded-b-2xl">
                       <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-primary-400 transition-colors">
                         {project.title}
                       </h3>
@@ -164,7 +180,7 @@ const Projects: React.FC<ProjectsProps> = ({ projects, ui, language, onRequestDe
                           </a>
                         )}
                       </div>
-                      <p className="text-gray-500 dark:text-gray-400 mb-4 flex-1 text-sm leading-relaxed line-clamp-3">{project.description}</p>
+                      <p className="text-gray-500 dark:text-gray-400 mb-4 text-sm leading-relaxed line-clamp-4">{project.description}</p>
                       {project.websiteUrl && (
                         <a
                           href={project.websiteUrl}
@@ -177,7 +193,7 @@ const Projects: React.FC<ProjectsProps> = ({ projects, ui, language, onRequestDe
                           mind-screen.com
                         </a>
                       )}
-                      <div className="flex flex-wrap gap-2">
+                      <div className="mt-auto flex flex-wrap gap-2">
                         {project.techStack.map((tech) => (
                           <span key={tech} className="px-3 py-1 rounded-full bg-primary-50 dark:bg-primary-500/10 border border-primary-100 dark:border-primary-500/25 text-primary-600 dark:text-primary-300 text-xs font-medium">
                             {tech}
@@ -190,17 +206,16 @@ const Projects: React.FC<ProjectsProps> = ({ projects, ui, language, onRequestDe
                   /* ── Standard project card ── */
                   <>
                     {/* Image */}
-                    <div className="relative h-60 overflow-hidden rounded-t-2xl">
-                      <img
-                        src={project.image}
-                        alt={project.title}
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                        onError={(e) => {
-                          const target = e.target as HTMLImageElement;
-                          target.src = "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800";
-                        }}
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 dark:from-navy-900 via-transparent to-transparent" />
+                    <div className="relative aspect-video flex-shrink-0 overflow-hidden rounded-t-2xl">
+                      {project.image ? (
+                        <img
+                          src={project.image}
+                          alt={project.title}
+                          className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                        />
+                      ) : (
+                        <IntegrationDiagram language={language} />
+                      )}
                       <div className="absolute inset-0 bg-primary-500/0 group-hover:bg-primary-500/10 transition-colors duration-300" />
 
                       <div className="absolute inset-0 flex items-end p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
@@ -238,12 +253,12 @@ const Projects: React.FC<ProjectsProps> = ({ projects, ui, language, onRequestDe
                     </div>
 
                     {/* Content */}
-                    <div className="p-8 flex flex-col flex-1 rounded-b-2xl">
+                    <div className="p-6 xl:p-8 flex flex-col flex-1 rounded-b-2xl">
                       <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4 group-hover:text-primary-500 transition-colors">
                         {project.title}
                       </h3>
-                      <p className="text-gray-500 dark:text-gray-400 mb-6 flex-1 text-sm leading-relaxed line-clamp-3">{project.description}</p>
-                      <div className="flex flex-wrap gap-2">
+                      <p className="text-gray-500 dark:text-gray-400 mb-6 text-sm leading-relaxed line-clamp-4">{project.description}</p>
+                      <div className="mt-auto flex flex-wrap gap-2">
                         {project.techStack.map((tech) => (
                           <span
                             key={tech}
@@ -259,8 +274,6 @@ const Projects: React.FC<ProjectsProps> = ({ projects, ui, language, onRequestDe
               </motion.div>
             ))}
           </AnimatePresence>
-          {/* Spacer pour un centrage parfait et résilient */}
-          <div className="m-auto flex-shrink-0" />
         </motion.div>
       </div>
 

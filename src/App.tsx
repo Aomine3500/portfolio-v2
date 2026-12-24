@@ -28,6 +28,7 @@ const AppContent: React.FC = () => {
   useEffect(() => {
     localStorage.setItem('language', language);
     document.documentElement.lang = language;
+    document.title = content[language].ui.common.pageTitle;
   }, [language]);
 
   useEffect(() => {
@@ -75,7 +76,7 @@ const AppContent: React.FC = () => {
             exit={{ opacity: 0, y: 20 }}
             onClick={scrollToTop}
             className="fixed bottom-8 right-8 btn-gradient p-3 z-50 group"
-            aria-label="Back to top"
+            aria-label={data.ui.common.backToTop}
           >
             <ArrowUp size={24} className="group-hover:-translate-y-1 transition-transform" />
           </motion.button>

@@ -21,7 +21,7 @@ const ExperienceComponent: React.FC<ExperienceProps> = ({ experiences, ui }) => 
             viewport={{ once: true }}
             className="section-title"
           >
-            Work Experience
+            {ui.title}
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}

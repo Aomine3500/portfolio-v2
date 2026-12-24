@@ -38,7 +38,7 @@ const Skills: React.FC<SkillsProps> = ({ categories, ui }) => {
           className="text-center mb-12"
         >
           <h2 className="section-title">
-            My Skills
+            {ui.title}
           </h2>
           <p className="section-subtitle">{ui.subtitle}</p>
         </motion.div>

@@ -69,20 +69,21 @@ const Navbar: React.FC<NavbarProps> = ({ language, setLanguage, ui }) => {
               onClick={() => scrollToSection('home')}
               className="cursor-pointer"
             >
-              <span className="text-xl md:text-2xl font-extrabold text-gradient tracking-tight">Ahmed Znouda</span>
+              <span className="text-xl md:text-2xl font-extrabold text-gradient tracking-tight whitespace-nowrap">Ahmed Znouda</span>
             </motion.div>
 
-            {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center gap-1">
+            {/* Desktop Navigation: needs xl to fit on one line in French, burger menu below */}
+            <div className="hidden xl:block">
+            <div className="hidden md:flex items-center gap-1 whitespace-nowrap">
               <button
                 onClick={() => scrollToSection('home')}
-                className={`nav-pill relative px-4 py-2 rounded-lg text-sm font-medium ${
+                className={`nav-pill relative px-2.5 2xl:px-4 py-2 rounded-lg text-sm font-medium ${
                   activeSection === 'home'
                     ? 'text-primary-500 dark:text-primary-400'
                     : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
                 }`}
               >
-                Home
+                {ui.common.home}
                 {activeSection === 'home' && (
                   <motion.span
                     layoutId="navActive"
@@ -95,7 +96,7 @@ const Navbar: React.FC<NavbarProps> = ({ language, setLanguage, ui }) => {
                 <button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
-                  className={`nav-pill relative px-4 py-2 rounded-lg text-sm font-medium ${
+                  className={`nav-pill relative px-2.5 2xl:px-4 py-2 rounded-lg text-sm font-medium ${
                     activeSection === item.id
                       ? 'text-primary-500 dark:text-primary-400'
                       : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
@@ -123,6 +124,7 @@ const Navbar: React.FC<NavbarProps> = ({ language, setLanguage, ui }) => {
                 </span>
               </a>
             </div>
+            </div>
 
             {/* Toggles */}
             <div className="flex items-center gap-2">
@@ -136,21 +138,20 @@ const Navbar: React.FC<NavbarProps> = ({ language, setLanguage, ui }) => {
               <button
                 onClick={toggleTheme}
                 className="nav-pill p-2 rounded-full text-gray-500 dark:text-gray-400 hover:text-primary-500"
-                aria-label="Toggle theme"
+                aria-label={ui.common.toggleTheme}
               >
                 {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
               </button>
               <button
                 onClick={() => scrollToSection('contact')}
-                className="hidden lg:inline-flex items-center gap-1.5 ml-2 px-5 py-2 text-sm btn-outline"
+                className="hidden lg:inline-flex items-center ml-2 px-4 py-2 text-sm whitespace-nowrap btn-outline"
               >
-                <Sparkles size={15} />
-                Hire Me
+                {ui.common.hireMe}
               </button>
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="nav-pill md:hidden p-2 rounded-full text-gray-500 dark:text-gray-400"
-                aria-label="Toggle menu"
+                className="nav-pill xl:hidden p-2 rounded-full text-gray-500 dark:text-gray-400"
+                aria-label={ui.common.toggleMenu}
               >
                 {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
               </button>
@@ -166,7 +167,7 @@ const Navbar: React.FC<NavbarProps> = ({ language, setLanguage, ui }) => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="fixed top-20 left-0 right-0 z-40 glass-bar overflow-hidden md:hidden"
+            className="fixed top-20 left-0 right-0 z-40 glass-bar overflow-hidden xl:hidden"
           >
             <div className="p-4 space-y-1">
               <button
@@ -177,7 +178,7 @@ const Navbar: React.FC<NavbarProps> = ({ language, setLanguage, ui }) => {
                     : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
                 }`}
               >
-                Home
+                {ui.common.home}
               </button>
               {ui.nav.map((item) => (
                 <button

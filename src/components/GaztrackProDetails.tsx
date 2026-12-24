@@ -155,7 +155,7 @@ const GaztrackProDetails: React.FC<Props> = ({ language, onClose, onRequestDemo 
                   className="rounded-xl overflow-hidden border border-gray-200 dark:border-white/10 shadow-lg group bg-gray-100 dark:bg-white/5 min-h-[200px] flex items-center justify-center cursor-pointer"
                   onClick={() => setLightboxOpen({ type: 'web', index: idx })}
                 >
-                  <img src={src} alt={`Web Dashboard ${idx + 1}`} className="w-full h-auto object-cover transform transition-transform duration-500 group-hover:scale-105" />
+                  <img src={src} alt={`${ui.webDashboard} ${idx + 1}`} className="w-full h-auto object-cover transform transition-transform duration-500 group-hover:scale-105" />
                 </div>
               ))}
             </div>
@@ -174,7 +174,7 @@ const GaztrackProDetails: React.FC<Props> = ({ language, onClose, onRequestDemo 
                   className="rounded-xl overflow-hidden border border-gray-200 dark:border-white/10 shadow-lg group bg-gray-100 dark:bg-white/5 min-h-[300px] flex items-center justify-center cursor-pointer"
                   onClick={() => setLightboxOpen({ type: 'mobile', index: idx })}
                 >
-                  <img src={src} alt={`Mobile App ${idx + 1}`} className="w-full h-auto object-cover transform transition-transform duration-500 group-hover:scale-105" />
+                  <img src={src} alt={`${ui.mobileApp} ${idx + 1}`} className="w-full h-auto object-cover transform transition-transform duration-500 group-hover:scale-105" />
                 </div>
               ))}
              </div>
@@ -230,7 +230,7 @@ const GaztrackProDetails: React.FC<Props> = ({ language, onClose, onRequestDemo 
                 exit={{ opacity: 0, x: -20 }}
                 transition={{ duration: 0.2 }}
                 src={activeImages[lightboxOpen.index]}
-                alt="Gallery Preview"
+                alt={`${lightboxOpen.type === 'web' ? ui.webDashboard : ui.mobileApp} ${lightboxOpen.index + 1}`}
                 className="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl"
               />
             </AnimatePresence>

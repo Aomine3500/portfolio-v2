@@ -63,7 +63,7 @@ const Contact: React.FC<ContactProps> = ({ contactInfo, ui, personalInfo, prefil
     if (now - lastSentTime < RATE_LIMIT_MS) {
       const remainingSec = Math.ceil((RATE_LIMIT_MS - (now - lastSentTime)) / 1000);
       setFormStatus('error');
-      setErrorMessage(`Please wait ${remainingSec}s before sending another message.`);
+      setErrorMessage(ui.errors.wait.replace('{s}', String(remainingSec)));
       setTimeout(() => setFormStatus('idle'), 5000);
       return;
     }
@@ -75,28 +75,28 @@ const Contact: React.FC<ContactProps> = ({ contactInfo, ui, personalInfo, prefil
 
     if (sanitizedName.length > MAX_NAME_LENGTH) {
       setFormStatus('error');
-      setErrorMessage('Name is too long.');
+      setErrorMessage(ui.errors.nameTooLong);
       setTimeout(() => setFormStatus('idle'), 5000);
       return;
     }
 
     if (sanitizedMessage.length > MAX_MESSAGE_LENGTH) {
       setFormStatus('error');
-      setErrorMessage('Message is too long. Please keep it under 2000 characters.');
+      setErrorMessage(ui.errors.messageTooLong);
       setTimeout(() => setFormStatus('idle'), 5000);
       return;
     }
 
     if (!sanitizedMessage.trim()) {
       setFormStatus('error');
-      setErrorMessage('Message cannot be empty after sanitization.');
+      setErrorMessage(ui.errors.empty);
       setTimeout(() => setFormStatus('idle'), 5000);
       return;
     }
 
     if (!EMAILJS_CONFIG.SERVICE_ID || !EMAILJS_CONFIG.TEMPLATE_ID || !EMAILJS_CONFIG.PUBLIC_KEY) {
       setFormStatus('error');
-      setErrorMessage('Email system configuration is missing.');
+      setErrorMessage(ui.errors.config);
       setTimeout(() => setFormStatus('idle'), 5000);
       return;
     }
@@ -124,7 +124,7 @@ const Contact: React.FC<ContactProps> = ({ contactInfo, ui, personalInfo, prefil
     }, (error: unknown) => {
       setFormStatus('error');
       console.error('EmailJS error:', error);
-      setErrorMessage('Failed to send. Please try again later.');
+      setErrorMessage(ui.errors.sendFailed);
       setTimeout(() => setFormStatus('idle'), 5000);
     });
   };
@@ -148,7 +148,7 @@ const Contact: React.FC<ContactProps> = ({ contactInfo, ui, personalInfo, prefil
             viewport={{ once: true }}
             className="section-title"
           >
-            Contact Me
+            {ui.title}
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -177,6 +177,8 @@ const Contact: React.FC<ContactProps> = ({ contactInfo, ui, personalInfo, prefil
                 hrefPrefix="tel:"
                 onCopy={copyToClipboard}
                 isCopied={copiedText}
+                copyLabel={ui.copy}
+                copiedLabel={ui.copied}
               />
               <ContactCard
                 icon={Mail}
@@ -185,6 +187,8 @@ const Contact: React.FC<ContactProps> = ({ contactInfo, ui, personalInfo, prefil
                 hrefPrefix="mailto:"
                 onCopy={copyToClipboard}
                 isCopied={copiedText}
+                copyLabel={ui.copy}
+                copiedLabel={ui.copied}
               />
             </div>
 
@@ -214,13 +218,13 @@ const Contact: React.FC<ContactProps> = ({ contactInfo, ui, personalInfo, prefil
                     exit={{ opacity: 0 }}
                     className="absolute bottom-4 right-8 text-xs font-bold text-primary-500"
                   >
-                    Copied!
+                    {ui.copied}
                   </motion.span>
                 )}
               </AnimatePresence>
 
               <div className="pt-8 border-t border-gray-200 dark:border-white/[0.06]">
-                <h4 className="font-bold text-gray-900 dark:text-white mb-6">Social Connect</h4>
+                <h4 className="font-bold text-gray-900 dark:text-white mb-6">{ui.socialTitle}</h4>
                 <div className="flex gap-4">
                   {socialLinks.map((link) => (
                     link.url && (
@@ -258,7 +262,7 @@ const Contact: React.FC<ContactProps> = ({ contactInfo, ui, personalInfo, prefil
                     required
                     maxLength={MAX_NAME_LENGTH}
                     className="field"
-                    placeholder="Your Name"
+                    placeholder={ui.namePlaceholder}
                   />
                 </div>
                 <div className="space-y-2">
@@ -268,7 +272,7 @@ const Contact: React.FC<ContactProps> = ({ contactInfo, ui, personalInfo, prefil
                     name="user_email"
                     required
                     className="field"
-                    placeholder="name@example.com"
+                    placeholder={ui.emailPlaceholder}
                   />
                 </div>
               </div>
@@ -282,7 +286,7 @@ const Contact: React.FC<ContactProps> = ({ contactInfo, ui, personalInfo, prefil
                   value={messageValue}
                   onChange={(e) => setMessageValue(e.target.value)}
                   className="field !rounded-2xl resize-none"
-                  placeholder="Tell me about your project..."
+                  placeholder={ui.messagePlaceholder}
                 />
               </div>
               <button
@@ -295,9 +299,9 @@ const Contact: React.FC<ContactProps> = ({ contactInfo, ui, personalInfo, prefil
                 {formStatus === 'idle' && <><Send size={20} /> {ui.sendBtn}</>}
                 {formStatus === 'submitting' && <span>{ui.sendingBtn}</span>}
                 {formStatus === 'success' && <><CheckCircle size={20} /> {ui.sentBtn}</>}
-                {formStatus === 'error' && <><AlertCircle size={20} /> Error</>}
+                {formStatus === 'error' && <><AlertCircle size={20} /> {ui.errorBtn}</>}
               </button>
-              {errorMessage && <p className="text-red-500 text-sm text-center font-medium">{errorMessage}</p>}
+              {formStatus === 'error' && errorMessage && <p className="text-red-500 text-sm text-center font-medium">{errorMessage}</p>}
             </form>
           </motion.div>
         </div>
@@ -352,7 +356,7 @@ const Contact: React.FC<ContactProps> = ({ contactInfo, ui, personalInfo, prefil
   );
 };
 
-const ContactCard = ({ icon: Icon, title, details, hrefPrefix, onCopy, isCopied }: any) => (
+const ContactCard = ({ icon: Icon, title, details, hrefPrefix, onCopy, isCopied, copyLabel, copiedLabel }: any) => (
   <div className="p-8 rounded-2xl card group transition-all relative overflow-hidden">
     <div className="w-12 h-12 icon-chip mb-6 group-hover:scale-110 transition-transform">
       <Icon size={24} />
@@ -367,7 +371,7 @@ const ContactCard = ({ icon: Icon, title, details, hrefPrefix, onCopy, isCopied 
           <button
             onClick={() => onCopy(detail)}
             className="gloss p-1.5 rounded-lg bg-gray-100 dark:bg-white/5 text-gray-400 hover:text-primary-500 opacity-0 group-hover/item:opacity-100 transition-all"
-            title="Copy"
+            title={copyLabel}
           >
             <Copy size={14} />
           </button>
@@ -382,7 +386,7 @@ const ContactCard = ({ icon: Icon, title, details, hrefPrefix, onCopy, isCopied 
           exit={{ opacity: 0 }}
           className="absolute top-4 right-4 text-[10px] font-bold text-primary-500 bg-primary-50 dark:bg-primary-500/10 px-2 py-1 rounded-full"
         >
-          Copied!
+          {copiedLabel}
         </motion.span>
       )}
     </AnimatePresence>

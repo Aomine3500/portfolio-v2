@@ -75,7 +75,7 @@ const Hero: React.FC<HeroProps> = ({ data, ui, language }) => {
               transition={{ delay: 0.2 }}
               className="text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.1] mb-5"
             >
-              <span className="block text-gray-900 dark:text-white">Hi, I'm</span>
+              <span className="block text-gray-900 dark:text-white">{ui.greeting}</span>
               <span className="block text-gradient pb-2">{data.name}</span>
             </motion.h1>
 

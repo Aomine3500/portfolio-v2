@@ -25,9 +25,11 @@ export interface Certification {
   issuer: string;
   platform: string;
   date: string;
-  hours?: string;
-  url: string;
-  featured?: boolean;
+  /** Full-size image; a "-thumb" version sits next to it in /public */
+  image: string;
+  description: string;
+  /** Public verification page, when the issuer provides one */
+  url?: string;
 }
 
 export interface Skill {
@@ -67,7 +69,16 @@ export interface ContactInfo {
 
 export interface UIContent {
   nav: { name: string; href: string; id: string }[];
+  common: {
+    pageTitle: string;
+    home: string;
+    hireMe: string;
+    toggleTheme: string;
+    toggleMenu: string;
+    backToTop: string;
+  };
   hero: {
+    greeting: string;
     headline: string;
     contactBtn: string;
     downloadBtn: string;
@@ -77,6 +88,8 @@ export interface UIContent {
   };
   about: {
     title: string;
+    ctaBtn: string;
+    stats: { years: string; projects: string; technologies: string; dedication: string };
     cards: {
       frontend: { title: string; desc: string };
       backend: { title: string; desc: string };
@@ -114,6 +127,9 @@ export interface UIContent {
     certsTitle: string;
     certsSubtitle: string;
     verifyBtn: string;
+    certsPrev: string;
+    certsNext: string;
+    certsClose: string;
   };
   contact: {
     title: string;
@@ -128,6 +144,22 @@ export interface UIContent {
     sendBtn: string;
     sendingBtn: string;
     sentBtn: string;
+    errorBtn: string;
+    socialTitle: string;
+    copy: string;
+    copied: string;
+    namePlaceholder: string;
+    emailPlaceholder: string;
+    messagePlaceholder: string;
+    errors: {
+      /** {s} is replaced by the remaining seconds */
+      wait: string;
+      nameTooLong: string;
+      messageTooLong: string;
+      empty: string;
+      config: string;
+      sendFailed: string;
+    };
     footer: string;
   };
   gaztrackPro: {
