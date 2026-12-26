@@ -1,19 +1,9 @@
 import { AppContent } from '../types';
+import { Language } from '../i18n';
+import { ar } from './ar';
+import { PROFILE_IMAGE_URL, GAZTRACK_IMAGE_URL, contactInfoBase } from './shared';
 
-const PROFILE_IMAGE_URL = "/portfolio_photo.jpg";
-const GAZTRACK_IMAGE_URL = "/gaztrack/dashboard-card.jpg";
-
-const contactInfoBase = {
-  phone: ["+216 92 258 245", "+216 55 318 929"],
-  email: ["ahmed.znouda@gmail.com", "ahmedznouda@outlook.fr"],
-  linkedin: "https://www.linkedin.com/in/ahmedznouda/",
-  github: "https://github.com/Aomine3500",
-  facebook: "https://www.facebook.com/ahmadZNOUDA",
-  twitter: "https://x.com/AhmedZnouda",
-  threads: "https://www.threads.com/@ahmadznouda"
-};
-
-export const content: { en: AppContent; fr: AppContent } = {
+export const content: Record<Language, AppContent> = {
   en: {
     personalInfo: {
       name: "Ahmed Znouda",
@@ -142,16 +132,18 @@ export const content: { en: AppContent; fr: AppContent } = {
         details: "Computer Sciences major."
       }
     ],
+    // Most recent first (issuedOn, checked by tests/site-integrity.test.mjs)
     certifications: [
       {
-        id: 1,
-        title: "Google AI Essentials",
-        issuer: "Google",
+        id: 9,
+        title: "Python for Data Science & AI: Hands-On Development",
+        issuer: "IBM",
         platform: "Coursera",
-        date: "Nov 2026",
-        image: "/certifications/google-ai-essentials.jpg",
-        url: "https://coursera.org/verify/specialization/UUPSUOFW6NZE",
-        description: "Five-course Google program: generative AI basics, productivity with AI tools, prompt writing, and responsible use of AI."
+        date: "Dec 2026",
+        issuedOn: "2026-12-24",
+        image: "/certifications/python-data-science-ai.jpg",
+        url: "https://coursera.org/verify/BWUP2IXT6TDY",
+        description: "Python for data work: core syntax, data structures, functions and objects, analysis with Pandas and NumPy, and collecting web data through APIs and web scraping."
       },
       {
         id: 2,
@@ -159,6 +151,7 @@ export const content: { en: AppContent; fr: AppContent } = {
         issuer: "Anthropic",
         platform: "Claude Academy",
         date: "Dec 2026",
+        issuedOn: "2026-12-14",
         image: "/certifications/claude-code-in-action.jpg",
         url: "https://academy.claude.com/verify/c59645c0e20b5114063aec0bd816bbd5",
         description: "Using Claude Code on real development work: permission modes, hooks that enforce project rules, GitHub automation, and checking the results."
@@ -169,6 +162,7 @@ export const content: { en: AppContent; fr: AppContent } = {
         issuer: "DeepLearning.AI",
         platform: "Coursera",
         date: "Dec 2026",
+        issuedOn: "2026-12-01",
         image: "/certifications/ai-python-for-beginners.jpg",
         url: "https://coursera.org/verify/BIVQPHZPU1FI",
         description: "Taught by Andrew Ng: automating tasks in Python, working with your own data and documents, and calling APIs and AI models from code."
@@ -179,29 +173,21 @@ export const content: { en: AppContent; fr: AppContent } = {
         issuer: "Google",
         platform: "Coursera",
         date: "Nov 2026",
+        issuedOn: "2026-11-19",
         image: "/certifications/crash-course-on-python.jpg",
         url: "https://coursera.org/verify/CIP3II3XSMVS",
         description: "Python for automation: functions, loops, strings, lists, dictionaries and objects. First course of Google's IT Automation with Python program."
       },
       {
-        id: 5,
-        title: "Vibe Coding with Claude Code",
-        issuer: "Scrimba",
+        id: 1,
+        title: "Google AI Essentials",
+        issuer: "Google",
         platform: "Coursera",
-        date: "Oct 2026",
-        image: "/certifications/vibe-coding-claude-code.jpg",
-        url: "https://coursera.org/verify/D1B7ETNZGMEB",
-        description: "Building AI-assisted development workflows with hooks, slash commands and agents, and connecting Claude Code to other systems through MCP."
-      },
-      {
-        id: 6,
-        title: "AI Fluency: Framework and Foundations",
-        issuer: "Anthropic",
-        platform: "Claude Academy",
-        date: "Oct 2026",
-        image: "/certifications/ai-fluency.jpg",
-        url: "https://academy.claude.com/verify/23432fe5f92b710412c6ecc4b52385a2",
-        description: "A method for working well with AI: what to delegate, how to describe the need, how to judge the answers, and how to stay accountable for the result."
+        date: "Nov 2026",
+        issuedOn: "2026-11-17",
+        image: "/certifications/google-ai-essentials.jpg",
+        url: "https://coursera.org/verify/specialization/UUPSUOFW6NZE",
+        description: "Five-course Google program: generative AI basics, productivity with AI tools, prompt writing, and responsible use of AI."
       },
       {
         id: 7,
@@ -209,9 +195,32 @@ export const content: { en: AppContent; fr: AppContent } = {
         issuer: "Anthropic",
         platform: "Claude Academy",
         date: "Oct 2026",
+        issuedOn: "2026-10-27",
         image: "/certifications/ai-capabilities-limitations.jpg",
         url: "https://academy.claude.com/verify/f5bc04a13694a4cab1ac3ddf9ea5bd76",
         description: "How generative AI models behave and why: what they do reliably, where they go wrong, and how to correct an unexpected answer."
+      },
+      {
+        id: 6,
+        title: "AI Fluency: Framework and Foundations",
+        issuer: "Anthropic",
+        platform: "Claude Academy",
+        date: "Oct 2026",
+        issuedOn: "2026-10-21",
+        image: "/certifications/ai-fluency.jpg",
+        url: "https://academy.claude.com/verify/23432fe5f92b710412c6ecc4b52385a2",
+        description: "A method for working well with AI: what to delegate, how to describe the need, how to judge the answers, and how to stay accountable for the result."
+      },
+      {
+        id: 5,
+        title: "Vibe Coding with Claude Code",
+        issuer: "Scrimba",
+        platform: "Coursera",
+        date: "Oct 2026",
+        issuedOn: "2026-10-15",
+        image: "/certifications/vibe-coding-claude-code.jpg",
+        url: "https://coursera.org/verify/D1B7ETNZGMEB",
+        description: "Building AI-assisted development workflows with hooks, slash commands and agents, and connecting Claude Code to other systems through MCP."
       },
       {
         id: 8,
@@ -219,6 +228,7 @@ export const content: { en: AppContent; fr: AppContent } = {
         issuer: "DataCamp",
         platform: "DataCamp",
         date: "Apr 2026",
+        issuedOn: "2026-04-29",
         image: "/certifications/understanding-machine-learning.jpg",
         description: "The concepts behind machine learning: what it is, the main types of models, an introduction to deep learning, and its limits."
       }
@@ -331,6 +341,9 @@ export const content: { en: AppContent; fr: AppContent } = {
         toggleTheme: "Toggle theme",
         toggleMenu: "Toggle menu",
         backToTop: "Back to top",
+        aiAutomation: "AI Automation",
+        privacy: "Privacy",
+        changeLanguage: "Change language",
       },
       hero: {
         greeting: "Hi, I'm",
@@ -360,7 +373,8 @@ export const content: { en: AppContent; fr: AppContent } = {
       skills: {
         title: "My Skills",
         subtitle: "Technologies and tools I work with",
-        searchPlaceholder: "Search a skill (e.g., React, SQL)..."
+        searchPlaceholder: "Search a skill (e.g., React, SQL)...",
+        noResults: "No skills found matching your search."
       },
       projects: {
         title: "My Portfolio",
@@ -368,6 +382,7 @@ export const content: { en: AppContent; fr: AppContent } = {
         sourceBtn: "Source",
         demoBtn: "Demo",
         websiteBtn: "Website",
+        scaleLabel: "Scale",
         filters: {
           all: "All Projects",
           mobile: "Mobile",
@@ -604,16 +619,18 @@ export const content: { en: AppContent; fr: AppContent } = {
         details: "Spécialité Sciences de l'Informatique."
       }
     ],
+    // Most recent first (issuedOn, checked by tests/site-integrity.test.mjs)
     certifications: [
       {
-        id: 1,
-        title: "Google AI Essentials",
-        issuer: "Google",
+        id: 9,
+        title: "Python for Data Science & AI: Hands-On Development",
+        issuer: "IBM",
         platform: "Coursera",
-        date: "Nov. 2026",
-        image: "/certifications/google-ai-essentials.jpg",
-        url: "https://coursera.org/verify/specialization/UUPSUOFW6NZE",
-        description: "Programme Google en cinq cours : bases de l'IA générative, productivité avec les outils d'IA, rédaction de prompts et usage responsable de l'IA."
+        date: "Déc. 2026",
+        issuedOn: "2026-12-24",
+        image: "/certifications/python-data-science-ai.jpg",
+        url: "https://coursera.org/verify/BWUP2IXT6TDY",
+        description: "Python appliqué aux données : syntaxe, structures de données, fonctions et objets, analyse avec Pandas et NumPy, et collecte de données web par API et web scraping."
       },
       {
         id: 2,
@@ -621,6 +638,7 @@ export const content: { en: AppContent; fr: AppContent } = {
         issuer: "Anthropic",
         platform: "Claude Academy",
         date: "Déc. 2026",
+        issuedOn: "2026-12-14",
         image: "/certifications/claude-code-in-action.jpg",
         url: "https://academy.claude.com/verify/c59645c0e20b5114063aec0bd816bbd5",
         description: "Utiliser Claude Code sur de vrais développements : modes d'autorisation, hooks qui font respecter les règles du projet, automatisation GitHub et vérification des résultats."
@@ -631,6 +649,7 @@ export const content: { en: AppContent; fr: AppContent } = {
         issuer: "DeepLearning.AI",
         platform: "Coursera",
         date: "Déc. 2026",
+        issuedOn: "2026-12-01",
         image: "/certifications/ai-python-for-beginners.jpg",
         url: "https://coursera.org/verify/BIVQPHZPU1FI",
         description: "Cours d'Andrew Ng : automatiser des tâches en Python, exploiter ses propres données et documents, et appeler des API et des modèles d'IA depuis le code."
@@ -641,29 +660,21 @@ export const content: { en: AppContent; fr: AppContent } = {
         issuer: "Google",
         platform: "Coursera",
         date: "Nov. 2026",
+        issuedOn: "2026-11-19",
         image: "/certifications/crash-course-on-python.jpg",
         url: "https://coursera.org/verify/CIP3II3XSMVS",
         description: "Python pour l'automatisation : fonctions, boucles, chaînes, listes, dictionnaires et objets. Premier cours du programme Google IT Automation with Python."
       },
       {
-        id: 5,
-        title: "Vibe Coding with Claude Code",
-        issuer: "Scrimba",
+        id: 1,
+        title: "Google AI Essentials",
+        issuer: "Google",
         platform: "Coursera",
-        date: "Oct. 2026",
-        image: "/certifications/vibe-coding-claude-code.jpg",
-        url: "https://coursera.org/verify/D1B7ETNZGMEB",
-        description: "Construire des workflows de développement assistés par l'IA avec hooks, commandes et agents, et relier Claude Code à d'autres systèmes via MCP."
-      },
-      {
-        id: 6,
-        title: "AI Fluency: Framework and Foundations",
-        issuer: "Anthropic",
-        platform: "Claude Academy",
-        date: "Oct. 2026",
-        image: "/certifications/ai-fluency.jpg",
-        url: "https://academy.claude.com/verify/23432fe5f92b710412c6ecc4b52385a2",
-        description: "Une méthode pour bien travailler avec l'IA : quoi déléguer, comment décrire le besoin, comment évaluer les réponses et rester responsable du résultat."
+        date: "Nov. 2026",
+        issuedOn: "2026-11-17",
+        image: "/certifications/google-ai-essentials.jpg",
+        url: "https://coursera.org/verify/specialization/UUPSUOFW6NZE",
+        description: "Programme Google en cinq cours : bases de l'IA générative, productivité avec les outils d'IA, rédaction de prompts et usage responsable de l'IA."
       },
       {
         id: 7,
@@ -671,9 +682,32 @@ export const content: { en: AppContent; fr: AppContent } = {
         issuer: "Anthropic",
         platform: "Claude Academy",
         date: "Oct. 2026",
+        issuedOn: "2026-10-27",
         image: "/certifications/ai-capabilities-limitations.jpg",
         url: "https://academy.claude.com/verify/f5bc04a13694a4cab1ac3ddf9ea5bd76",
         description: "Comment se comportent les modèles d'IA générative et pourquoi : ce qu'ils font de façon fiable, où ils se trompent et comment corriger une réponse inattendue."
+      },
+      {
+        id: 6,
+        title: "AI Fluency: Framework and Foundations",
+        issuer: "Anthropic",
+        platform: "Claude Academy",
+        date: "Oct. 2026",
+        issuedOn: "2026-10-21",
+        image: "/certifications/ai-fluency.jpg",
+        url: "https://academy.claude.com/verify/23432fe5f92b710412c6ecc4b52385a2",
+        description: "Une méthode pour bien travailler avec l'IA : quoi déléguer, comment décrire le besoin, comment évaluer les réponses et rester responsable du résultat."
+      },
+      {
+        id: 5,
+        title: "Vibe Coding with Claude Code",
+        issuer: "Scrimba",
+        platform: "Coursera",
+        date: "Oct. 2026",
+        issuedOn: "2026-10-15",
+        image: "/certifications/vibe-coding-claude-code.jpg",
+        url: "https://coursera.org/verify/D1B7ETNZGMEB",
+        description: "Construire des workflows de développement assistés par l'IA avec hooks, commandes et agents, et relier Claude Code à d'autres systèmes via MCP."
       },
       {
         id: 8,
@@ -681,6 +715,7 @@ export const content: { en: AppContent; fr: AppContent } = {
         issuer: "DataCamp",
         platform: "DataCamp",
         date: "Avr. 2026",
+        issuedOn: "2026-04-29",
         image: "/certifications/understanding-machine-learning.jpg",
         description: "Les concepts du machine learning : définition, principaux types de modèles, introduction au deep learning et limites."
       }
@@ -793,6 +828,9 @@ export const content: { en: AppContent; fr: AppContent } = {
         toggleTheme: "Changer de thème",
         toggleMenu: "Ouvrir ou fermer le menu",
         backToTop: "Retour en haut",
+        aiAutomation: "Automatisation IA",
+        privacy: "Confidentialité",
+        changeLanguage: "Changer de langue",
       },
       hero: {
         greeting: "Je suis",
@@ -822,7 +860,8 @@ export const content: { en: AppContent; fr: AppContent } = {
       skills: {
         title: "Compétences Techniques",
         subtitle: "Technologies et outils que je maîtrise",
-        searchPlaceholder: "Rechercher une compétence (ex: React, SQL)..."
+        searchPlaceholder: "Rechercher une compétence (ex: React, SQL)...",
+        noResults: "Aucune compétence ne correspond à votre recherche."
       },
       projects: {
         title: "Projets Réalisés",
@@ -830,6 +869,7 @@ export const content: { en: AppContent; fr: AppContent } = {
         sourceBtn: "Code",
         demoBtn: "Démo",
         websiteBtn: "Site Web",
+        scaleLabel: "Balance",
         filters: {
           all: "Tous",
           mobile: "Mobile",
@@ -937,5 +977,6 @@ export const content: { en: AppContent; fr: AppContent } = {
         websiteCardBadge: "Web — En ligne"
       }
     }
-  }
+  },
+  ar
 };

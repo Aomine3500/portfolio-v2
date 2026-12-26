@@ -47,7 +47,7 @@ const About: React.FC<AboutProps> = ({ data, ui }) => {
             initial={{ opacity: 0, x: 40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="text-center lg:text-left"
+            className="text-center lg:text-start"
           >
             <h2 className="section-title">{ui.title}</h2>
             <h3 className="text-xl font-semibold text-gradient mb-5 inline-block">{data.title}</h3>
@@ -56,7 +56,7 @@ const About: React.FC<AboutProps> = ({ data, ui }) => {
             </p>
             <a href="#contact" className="btn-gradient inline-flex items-center gap-2 px-7 py-3">
               {ui.ctaBtn}
-              <ArrowRight size={16} />
+              <ArrowRight size={16} className="rtl:rotate-180" />
             </a>
           </motion.div>
         </div>
@@ -97,7 +97,7 @@ const About: React.FC<AboutProps> = ({ data, ui }) => {
             { value: '100%', label: ui.stats.dedication },
           ].map((stat, index) => (
             <div key={index} className="text-center p-6 rounded-2xl card">
-              <div className="text-3xl md:text-4xl font-extrabold text-gradient mb-2 inline-block">{stat.value}</div>
+              <div className="text-3xl md:text-4xl font-extrabold text-gradient mb-2 inline-block" dir="ltr">{stat.value}</div>
               <div className="text-sm font-medium text-gray-500 uppercase tracking-widest">{stat.label}</div>
             </div>
           ))}

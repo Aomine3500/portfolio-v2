@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Download, ChevronDown, FileText } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Language } from '../App';
+import { Language } from '../i18n';
 
 const CV_FILES: { lang: Language; label: string; href: string; filename: string }[] = [
   { lang: 'en', label: 'English', href: '/cv/Ahmed_Znouda_CV_EN.pdf', filename: 'Ahmed_Znouda_CV_EN.pdf' },
@@ -89,7 +89,7 @@ const CvDownloadMenu: React.FC<CvDownloadMenuProps> = ({ label, menuTitle, langu
 
       {/* Positioning lives on the wrapper so framer-motion's transform doesn't override the centering */}
       <div
-        className={`absolute left-1/2 -translate-x-1/2 lg:left-0 lg:translate-x-0 z-30 ${
+        className={`absolute left-1/2 -translate-x-1/2 lg:left-0 lg:translate-x-0 lg:rtl:left-auto lg:rtl:right-0 z-30 ${
           openUpward ? 'bottom-full mb-3' : 'top-full mt-3'
         }`}
       >
@@ -104,7 +104,7 @@ const CvDownloadMenu: React.FC<CvDownloadMenuProps> = ({ label, menuTitle, langu
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: openUpward ? 8 : -8, scale: 0.96 }}
               transition={{ duration: 0.18 }}
-              className="card rounded-2xl p-2 w-64 text-left"
+              className="card rounded-2xl p-2 w-64 text-start"
               // Opaque fill: the menu sits over the hero copy, which would show through the glass fill
               style={{ background: 'var(--gloss-sheen), var(--card-fill-solid)' }}
             >

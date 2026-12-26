@@ -25,6 +25,8 @@ export interface Certification {
   issuer: string;
   platform: string;
   date: string;
+  /** Exact issue date (YYYY-MM-DD) from the certificate; lists are ordered by it, most recent first */
+  issuedOn: string;
   /** Full-size image; a "-thumb" version sits next to it in /public */
   image: string;
   description: string;
@@ -76,6 +78,9 @@ export interface UIContent {
     toggleTheme: string;
     toggleMenu: string;
     backToTop: string;
+    aiAutomation: string;
+    privacy: string;
+    changeLanguage: string;
   };
   hero: {
     greeting: string;
@@ -106,6 +111,7 @@ export interface UIContent {
     title: string;
     subtitle: string;
     searchPlaceholder: string;
+    noResults: string;
   };
   projects: {
     title: string;
@@ -113,6 +119,8 @@ export interface UIContent {
     sourceBtn: string;
     demoBtn: string;
     websiteBtn: string;
+    /** First step of the "scale -> app -> ERP" thumbnail */
+    scaleLabel: string;
     filters: {
       all: string;
       mobile: string;

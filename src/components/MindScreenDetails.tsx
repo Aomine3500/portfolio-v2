@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Smartphone, Brain, ShieldCheck, Mic, ChevronRight, MessageSquare, Lock, Globe, ExternalLink, Play } from 'lucide-react';
 import { content } from '../constants';
-import { Language } from '../App';
+import { Language } from '../i18n';
 
 interface Props {
   language: Language;
@@ -206,7 +206,7 @@ const MindScreenDetails: React.FC<Props> = ({ language, onClose }) => {
                       <span className="font-bold text-gray-900 dark:text-white text-sm group-hover:text-violet-500 transition-colors">{a.domain}</span>
                     </div>
                     <p className="text-gray-500 dark:text-gray-400 text-xs leading-relaxed flex items-start gap-1.5">
-                      <ChevronRight size={13} className="text-violet-400 mt-0.5 flex-shrink-0" />
+                      <ChevronRight size={13} className="text-violet-400 mt-0.5 flex-shrink-0 rtl:rotate-180" />
                       {a.desc}
                     </p>
                   </motion.div>

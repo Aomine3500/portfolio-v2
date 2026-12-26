@@ -20,12 +20,6 @@ const Skills: React.FC<SkillsProps> = ({ categories, ui }) => {
     }))
     .filter((category) => category.skills.length > 0);
 
-  // Detect language based on placeholder text to avoid breaking other files
-  const isFrench = ui.searchPlaceholder.toLowerCase().includes('rechercher');
-  const noResultsText = isFrench
-    ? 'Aucune compétence ne correspond à votre recherche.'
-    : 'No skills found matching your search.';
-
   return (
     <section id="skills" className="py-24 section-alt relative overflow-hidden">
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-primary-500/10 rounded-full blur-[150px] pointer-events-none" />
@@ -45,7 +39,7 @@ const Skills: React.FC<SkillsProps> = ({ categories, ui }) => {
 
         {/* Search Bar */}
         <div className="max-w-md mx-auto mb-16 relative">
-          <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+          <div className="absolute inset-y-0 start-0 ps-4 flex items-center pointer-events-none">
             <Search className="text-gray-400 dark:text-gray-500" size={20} />
           </div>
           <input
@@ -53,7 +47,7 @@ const Skills: React.FC<SkillsProps> = ({ categories, ui }) => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={ui.searchPlaceholder}
-            className="field !rounded-2xl pl-12 pr-4 py-4"
+            className="field !rounded-2xl ps-12 pe-4 py-4"
           />
         </div>
 
@@ -117,7 +111,7 @@ const Skills: React.FC<SkillsProps> = ({ categories, ui }) => {
                 exit={{ opacity: 0 }}
                 className="text-center text-gray-500 dark:text-gray-400 mt-10 py-10"
               >
-                <p className="text-lg font-medium">{noResultsText}</p>
+                <p className="text-lg font-medium">{ui.noResults}</p>
               </motion.div>
             )}
           </AnimatePresence>

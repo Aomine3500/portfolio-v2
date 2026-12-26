@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Globe, Moon, Sun, Sparkles } from 'lucide-react';
-import { Language } from '../App';
+import { Menu, X, Moon, Sun, Sparkles } from 'lucide-react';
+import { Language } from '../i18n';
 import { UIContent } from '../types';
 import { useTheme } from '../hooks/useTheme';
+import LanguageMenu from './LanguageMenu';
+import Logo from './Logo';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface NavbarProps {
@@ -69,7 +71,7 @@ const Navbar: React.FC<NavbarProps> = ({ language, setLanguage, ui }) => {
               onClick={() => scrollToSection('home')}
               className="cursor-pointer"
             >
-              <span className="text-xl md:text-2xl font-extrabold text-gradient tracking-tight whitespace-nowrap">Ahmed Znouda</span>
+              <Logo language={language} />
             </motion.div>
 
             {/* Desktop Navigation: needs xl to fit on one line in French, burger menu below */}
@@ -114,11 +116,11 @@ const Navbar: React.FC<NavbarProps> = ({ language, setLanguage, ui }) => {
               ))}
               <a
                 href="/automatisation-ia/"
-                className="group relative ml-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-primary-500 via-accent-500 to-rose-500 animate-glow transition-transform duration-300 hover:scale-110 focus-visible:scale-110 motion-reduce:animate-none motion-reduce:transition-none"
+                className="group relative ms-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-primary-500 via-accent-500 to-rose-500 animate-glow transition-transform duration-300 hover:scale-110 focus-visible:scale-110 motion-reduce:animate-none motion-reduce:transition-none"
               >
                 <Sparkles size={15} className="transition-transform duration-500 group-hover:rotate-12 group-hover:scale-125" />
-                {language === 'fr' ? 'Automatisation IA' : 'AI Automation'}
-                <span className="absolute -top-1 -right-1 flex h-3 w-3" aria-hidden="true">
+                {ui.common.aiAutomation}
+                <span className="absolute -top-1 -end-1 flex h-3 w-3" aria-hidden="true">
                   <span className="absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75 animate-ping motion-reduce:animate-none" />
                   <span className="relative inline-flex h-3 w-3 rounded-full bg-rose-500 ring-2 ring-white dark:ring-navy-900" />
                 </span>
@@ -128,13 +130,7 @@ const Navbar: React.FC<NavbarProps> = ({ language, setLanguage, ui }) => {
 
             {/* Toggles */}
             <div className="flex items-center gap-2">
-              <button
-                onClick={() => setLanguage(language === 'en' ? 'fr' : 'en')}
-                className="nav-pill p-2 rounded-full text-gray-500 dark:text-gray-400 hover:text-primary-500"
-                aria-label="Toggle language"
-              >
-                <Globe size={20} />
-              </button>
+              <LanguageMenu language={language} onChange={setLanguage} label={ui.common.changeLanguage} />
               <button
                 onClick={toggleTheme}
                 className="nav-pill p-2 rounded-full text-gray-500 dark:text-gray-400 hover:text-primary-500"
@@ -144,7 +140,7 @@ const Navbar: React.FC<NavbarProps> = ({ language, setLanguage, ui }) => {
               </button>
               <button
                 onClick={() => scrollToSection('contact')}
-                className="hidden lg:inline-flex items-center ml-2 px-4 py-2 text-sm whitespace-nowrap btn-outline"
+                className="hidden lg:inline-flex items-center ms-2 px-4 py-2 text-sm whitespace-nowrap btn-outline"
               >
                 {ui.common.hireMe}
               </button>
@@ -172,7 +168,7 @@ const Navbar: React.FC<NavbarProps> = ({ language, setLanguage, ui }) => {
             <div className="p-4 space-y-1">
               <button
                 onClick={() => scrollToSection('home')}
-                className={`nav-pill block w-full text-left px-4 py-3 rounded-xl font-medium ${
+                className={`nav-pill block w-full text-start px-4 py-3 rounded-xl font-medium ${
                   activeSection === 'home'
                     ? 'gloss bg-primary-50 dark:bg-primary-500/10 text-primary-500'
                     : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
@@ -184,7 +180,7 @@ const Navbar: React.FC<NavbarProps> = ({ language, setLanguage, ui }) => {
                 <button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
-                  className={`nav-pill block w-full text-left px-4 py-3 rounded-xl font-medium ${
+                  className={`nav-pill block w-full text-start px-4 py-3 rounded-xl font-medium ${
                     activeSection === item.id
                       ? 'gloss bg-primary-50 dark:bg-primary-500/10 text-primary-500'
                       : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
@@ -198,8 +194,8 @@ const Navbar: React.FC<NavbarProps> = ({ language, setLanguage, ui }) => {
                 className="relative mt-2 flex w-full items-center gap-2 px-4 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-primary-500 via-accent-500 to-rose-500 animate-glow motion-reduce:animate-none"
               >
                 <Sparkles size={16} />
-                {language === 'fr' ? 'Automatisation IA' : 'AI Automation'}
-                <span className="ml-auto flex h-2.5 w-2.5 relative" aria-hidden="true">
+                {ui.common.aiAutomation}
+                <span className="ms-auto flex h-2.5 w-2.5 relative" aria-hidden="true">
                   <span className="absolute inline-flex h-full w-full rounded-full bg-white opacity-75 animate-ping motion-reduce:animate-none" />
                   <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-white" />
                 </span>

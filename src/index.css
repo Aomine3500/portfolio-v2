@@ -537,3 +537,39 @@ body {
     linear-gradient(90deg, rgba(59, 130, 246, 0.04) 1px, transparent 1px);
   background-size: 60px 60px;
 }
+
+.logo {
+  font-family: 'Alexandria', 'Cairo', 'Inter', sans-serif;
+}
+
+/*
+ * Arabic. Cairo covers both scripts, so Latin tool names match the Arabic text around them.
+ * Arabic letters need more height than Latin ones and break apart when letter-spaced; these
+ * rules sit outside @layer and carry html[lang] so they win over the Tailwind utilities.
+ */
+html[lang="ar"] body,
+html[lang="ar"] .font-sans {
+  font-family: 'Cairo', 'Noto Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+}
+
+html[lang="ar"] * {
+  letter-spacing: 0;
+  font-style: normal;
+}
+
+html[lang="ar"] .text-xs {
+  font-size: 0.8125rem;
+}
+
+html[lang="ar"] .text-sm {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+html[lang="ar"] :is(p, li, summary) {
+  line-height: 1.85;
+}
+
+html[lang="ar"] :is(h1, h2, h3, h4) {
+  line-height: 1.45;
+}

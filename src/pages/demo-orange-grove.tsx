@@ -14,6 +14,7 @@ const REPO = "https://github.com/Aomine3500/d2-ai-real-estate-assistant-n8n";
 const TITLES: Record<Lang, string> = {
   en: "Live demo: AI assistant for a real estate agency — Ahmed Znouda",
   fr: "Démo en direct : assistant IA pour agence immobilière — Ahmed Znouda",
+  ar: "عرض مباشر: مساعد ذكي لوكالة عقارية — أحمد زنودة",
 };
 
 const t = {
@@ -65,6 +66,30 @@ const t = {
     ctaText: "Sur votre site, WhatsApp ou Telegram, avec vos biens, votre agenda et vos règles.",
     ctaButton: "Voir les offres",
   },
+  ar: {
+    badge: "عرض مباشر · وكالة افتراضية",
+    h1: "جرّب المساعد الذكي للوكالات العقارية",
+    intro:
+      "يرد هذا المساعد على العملاء المحتملين لوكالة Orange Grove Realty، وهي وكالة افتراضية في أوستن بولاية تكساس. اسأله عن العقارات أو مبلغ التأمين أو موعد زيارة: يجيبك من بيانات الوكالة وبلغتك، ولا يحجز أي زيارة إلا بعد أن تقول «نعم». واجهة العرض بالإنجليزية، لكن يمكنك الكتابة إليه بالعربية.",
+    tryTitle: "أمثلة لتجربتها",
+    tries: [
+      "أبحث عن شقة بغرفتي نوم للإيجار، بحد أقصى 2500 دولار شهريًا.",
+      "كم يبلغ مبلغ التأمين؟",
+      "هل يمكنني زيارة العقار OG-102 يوم الثلاثاء القادم الساعة 10 صباحًا؟",
+      "I'm looking for a house to buy in Austin.",
+    ],
+    note:
+      "البيانات وهمية: تُسجَّل الزيارات في تقويم تجريبي. يُرجى عدم مشاركة بيانات شخصية حقيقية. العرض محدود بـ 20 رسالة لكل زائر.",
+    videoTitle: "شاهد الفيديو (دقيقتان)",
+    videoText: "المسار الكامل، مع التقويم وتنبيهات المدير وجدول العملاء المحتملين.",
+    repoTitle: "مسارات العمل والتوثيق",
+    repoText: "6 مسارات عمل n8n ودليل المستخدم وملف التسليم التقني على GitHub.",
+    safeTitle: "مصمَّم ليلتزم بمهمته",
+    safeText: "يفحص حاجز أمان كل رسالة، ويتطلب الحجز «نعم» صريحة، وتُحال طلبات التعديل إلى شخص.",
+    ctaTitle: "هل تريد مثله لوكالتك؟",
+    ctaText: "يعمل على موقعك أو WhatsApp أو Telegram، بعقاراتك وتقويمك وقواعدك.",
+    ctaButton: "اطّلع على الخدمات",
+  },
 } satisfies Record<Lang, unknown>;
 
 const ChatBox: React.FC = () => {
@@ -98,6 +123,7 @@ const ChatBox: React.FC = () => {
   return (
     <div
       id="d2-chat"
+      dir="ltr"
       className="d2-chat h-[620px] w-full overflow-hidden rounded-2xl border border-gray-200 dark:border-white/10 shadow-xl"
     />
   );
@@ -143,7 +169,7 @@ const Demo: React.FC<{ lang: Lang }> = ({ lang }) => {
               </div>
               <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-300">
                 {c.tries.map((q) => (
-                  <li key={q} className="rounded-lg bg-white/60 px-3 py-2 dark:bg-white/5">
+                  <li key={q} dir="auto" className="rounded-lg bg-white/60 px-3 py-2 dark:bg-white/5">
                     {q}
                   </li>
                 ))}

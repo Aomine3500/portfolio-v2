@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { ExternalLink, Github, Layout, Smartphone, Laptop, Globe, Play, Scale, Database, ArrowRight } from 'lucide-react';
 import { Project, UIContent } from '../types';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Language } from '../App';
+import { Language } from '../i18n';
 import GaztrackProDetails from './GaztrackProDetails';
 import MindScreenDetails from './MindScreenDetails';
 import { content } from '../constants';
@@ -18,9 +18,9 @@ interface ProjectsProps {
 const DETAILED_PROJECTS = ['Gaztrack Pro', 'Mind Screen'];
 
 // Thumbnail for the project without a screenshot: weighing scale -> app -> ERP
-const IntegrationDiagram: React.FC<{ language: Language }> = ({ language }) => {
+const IntegrationDiagram: React.FC<{ scaleLabel: string }> = ({ scaleLabel }) => {
   const steps = [
-    { icon: Scale, label: language === 'fr' ? 'Balance' : 'Scale' },
+    { icon: Scale, label: scaleLabel },
     { icon: Laptop, label: 'WinDev' },
     { icon: Database, label: 'ERP' },
   ];
@@ -28,7 +28,7 @@ const IntegrationDiagram: React.FC<{ language: Language }> = ({ language }) => {
     <div className="w-full h-full flex items-center justify-center gap-3 pt-6 bg-gradient-to-br from-blue-50 via-white to-violet-100">
       {steps.map(({ icon: Icon, label }, i) => (
         <React.Fragment key={label}>
-          {i > 0 && <ArrowRight size={18} className="mb-6 text-gray-500" aria-hidden="true" />}
+          {i > 0 && <ArrowRight size={18} className="mb-6 text-gray-500 rtl:rotate-180" aria-hidden="true" />}
           <div className="flex flex-col items-center gap-2">
             <div className="w-14 h-14 rounded-xl bg-white border border-primary-200 text-primary-600 flex items-center justify-center shadow-sm">
               <Icon size={26} aria-hidden="true" />
@@ -45,6 +45,9 @@ const Projects: React.FC<ProjectsProps> = ({ projects, ui, language, onRequestDe
   const [filter, setFilter] = useState<string>('all');
   const [selectedProject, setSelectedProject] = useState<string | null>(null);
   const mindScreenUi = content[language].ui.mindScreen;
+
+  // Badge text for a project type ('Mobile' | 'Web' | 'Desktop')
+  const typeLabel = (type: string) => ui.filters[type.toLowerCase() as keyof typeof ui.filters] ?? type;
 
   const filteredProjects = filter === 'all'
     ? projects
@@ -141,9 +144,9 @@ const Projects: React.FC<ProjectsProps> = ({ projects, ui, language, onRequestDe
                         transition={{ type: 'spring', stiffness: 300 }}
                       />
                       {/* Type badge */}
-                      <div className="absolute top-4 right-4 flex gap-1.5">
+                      <div className="absolute top-4 end-4 flex gap-1.5">
                         {(project.types ?? [project.type]).map((t) => (
-                          <span key={t} className="gloss px-3 py-1 rounded-full text-xs font-bold text-white bg-primary-500/90">{t}</span>
+                          <span key={t} className="gloss px-3 py-1 rounded-full text-xs font-bold text-white bg-primary-500/90">{typeLabel(t)}</span>
                         ))}
                       </div>
                     </div>
@@ -214,7 +217,7 @@ const Projects: React.FC<ProjectsProps> = ({ projects, ui, language, onRequestDe
                           className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                         />
                       ) : (
-                        <IntegrationDiagram language={language} />
+                        <IntegrationDiagram scaleLabel={ui.scaleLabel} />
                       )}
                       <div className="absolute inset-0 bg-primary-500/0 group-hover:bg-primary-500/10 transition-colors duration-300" />
 
@@ -236,7 +239,7 @@ const Projects: React.FC<ProjectsProps> = ({ projects, ui, language, onRequestDe
                       </div>
 
                       {/* Type badge(s) */}
-                      <div className="absolute top-4 right-4 flex gap-1.5">
+                      <div className="absolute top-4 end-4 flex gap-1.5">
                         {(project.types ?? [project.type]).map((t) => (
                           <span
                             key={t}
@@ -246,7 +249,7 @@ const Projects: React.FC<ProjectsProps> = ({ projects, ui, language, onRequestDe
                                 : 'bg-primary-500/90'
                             }`}
                           >
-                            {t}
+                            {typeLabel(t)}
                           </span>
                         ))}
                       </div>

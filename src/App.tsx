@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useLayoutEffect } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -12,23 +12,18 @@ import { ArrowUp } from "lucide-react";
 import { ThemeProvider } from "./hooks/useTheme";
 import { useGlossPointer } from "./hooks/useGlossPointer";
 import { motion, AnimatePresence } from "framer-motion";
-
-export type Language = "en" | "fr";
+import { Language, applyLanguage, saveLanguage, savedLanguage, urlLanguage } from "./i18n";
 
 const AppContent: React.FC = () => {
-  const [language, setLanguage] = useState<Language>(() => {
-    const saved = localStorage.getItem('language');
-    return (saved as Language) || "en";
-  });
+  const [language, setLanguage] = useState<Language>(() => urlLanguage ?? savedLanguage() ?? "en");
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [prefillMessage, setPrefillMessage] = useState<string>('');
   const data = content[language];
   useGlossPointer();
 
-  useEffect(() => {
-    localStorage.setItem('language', language);
-    document.documentElement.lang = language;
-    document.title = content[language].ui.common.pageTitle;
+  useLayoutEffect(() => {
+    saveLanguage(language);
+    applyLanguage(language, content[language].ui.common.pageTitle);
   }, [language]);
 
   useEffect(() => {
@@ -62,6 +57,7 @@ const AppContent: React.FC = () => {
       <Contact
         contactInfo={data.contactInfo}
         ui={data.ui.contact}
+        common={data.ui.common}
         personalInfo={data.personalInfo}
         navItems={data.ui.nav}
         prefillMessage={prefillMessage}
@@ -75,7 +71,7 @@ const AppContent: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
             onClick={scrollToTop}
-            className="fixed bottom-8 right-8 btn-gradient p-3 z-50 group"
+            className="fixed bottom-8 end-8 btn-gradient p-3 z-50 group"
             aria-label={data.ui.common.backToTop}
           >
             <ArrowUp size={24} className="group-hover:-translate-y-1 transition-transform" />

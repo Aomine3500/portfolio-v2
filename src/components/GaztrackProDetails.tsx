@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, MessageSquare, CheckCircle2, ChevronLeft, ChevronRight } from 'lucide-react';
 import { content } from '../constants';
-import { Language } from '../App';
+import { Language, isRtl } from '../i18n';
 
 interface Props {
   language: Language;
@@ -51,8 +51,8 @@ const GaztrackProDetails: React.FC<Props> = ({ language, onClose, onRequestDemo 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (!lightboxOpen) return;
       if (e.key === 'Escape') setLightboxOpen(null);
-      if (e.key === 'ArrowLeft') navigateLightbox('prev');
-      if (e.key === 'ArrowRight') navigateLightbox('next');
+      if (e.key === 'ArrowLeft') navigateLightbox(isRtl(language) ? 'next' : 'prev');
+      if (e.key === 'ArrowRight') navigateLightbox(isRtl(language) ? 'prev' : 'next');
     };
 
     if (lightboxOpen) {
@@ -197,7 +197,7 @@ const GaztrackProDetails: React.FC<Props> = ({ language, onClose, onRequestDemo 
           {/* Close Button */}
           <button
             onClick={() => setLightboxOpen(null)}
-            className="absolute top-6 right-6 gloss text-white/70 hover:text-white bg-white/10 p-2 rounded-full transition-colors z-20"
+            className="absolute top-6 end-6 gloss text-white/70 hover:text-white bg-white/10 p-2 rounded-full transition-colors z-20"
           >
             <X size={24} />
           </button>
@@ -207,15 +207,15 @@ const GaztrackProDetails: React.FC<Props> = ({ language, onClose, onRequestDemo 
             <>
               <button
                 onClick={(e) => { e.stopPropagation(); navigateLightbox('prev'); }}
-                className="absolute left-2 md:left-8 top-1/2 -translate-y-1/2 gloss text-white/70 hover:text-white bg-white/10 hover:bg-white/20 p-3 rounded-full transition-all z-20"
+                className="absolute start-2 md:start-8 top-1/2 -translate-y-1/2 gloss text-white/70 hover:text-white bg-white/10 hover:bg-white/20 p-3 rounded-full transition-all z-20"
               >
-                <ChevronLeft size={32} />
+                <ChevronLeft size={32} className="rtl:rotate-180" />
               </button>
               <button
                 onClick={(e) => { e.stopPropagation(); navigateLightbox('next'); }}
-                className="absolute right-2 md:right-8 top-1/2 -translate-y-1/2 gloss text-white/70 hover:text-white bg-white/10 hover:bg-white/20 p-3 rounded-full transition-all z-20"
+                className="absolute end-2 md:end-8 top-1/2 -translate-y-1/2 gloss text-white/70 hover:text-white bg-white/10 hover:bg-white/20 p-3 rounded-full transition-all z-20"
               >
-                <ChevronRight size={32} />
+                <ChevronRight size={32} className="rtl:rotate-180" />
               </button>
             </>
           )}
@@ -237,7 +237,7 @@ const GaztrackProDetails: React.FC<Props> = ({ language, onClose, onRequestDemo 
           </div>
 
           {/* Counter */}
-          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/90 font-medium bg-black/60 px-5 py-2.5 rounded-full border border-white/10">
+          <div dir="ltr" className="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/90 font-medium bg-black/60 px-5 py-2.5 rounded-full border border-white/10">
               {lightboxOpen.index + 1} / {activeImages.length}
           </div>
         </motion.div>

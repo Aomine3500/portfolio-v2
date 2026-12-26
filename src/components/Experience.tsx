@@ -36,7 +36,7 @@ const ExperienceComponent: React.FC<ExperienceProps> = ({ experiences, ui }) => 
 
         <div className="max-w-4xl mx-auto relative">
           {/* Vertical Line */}
-          <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-primary-500/70 via-accent-500/30 to-transparent md:-translate-x-1/2" />
+          <div className="absolute start-4 md:start-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-primary-500/70 via-accent-500/30 to-transparent md:-translate-x-1/2 md:rtl:translate-x-1/2" />
 
           <div className="space-y-12">
             {experiences.map((exp, index) => (
@@ -51,12 +51,12 @@ const ExperienceComponent: React.FC<ExperienceProps> = ({ experiences, ui }) => 
                 }`}
               >
                 {/* Dot */}
-                <div className="absolute left-4 md:left-1/2 top-8 w-4 h-4 rounded-full bg-gradient-to-br from-primary-500 to-accent-500 md:-translate-x-1/2 z-10 shadow-lg shadow-primary-500/50">
+                <div className="absolute start-4 md:start-1/2 top-8 w-4 h-4 rounded-full bg-gradient-to-br from-primary-500 to-accent-500 md:-translate-x-1/2 md:rtl:translate-x-1/2 z-10 shadow-lg shadow-primary-500/50">
                   <div className="absolute inset-0 rounded-full bg-primary-500 animate-ping opacity-20" />
                 </div>
 
                 {/* Content */}
-                <div className="w-full md:w-1/2 pl-12 md:pl-0 md:px-10">
+                <div className="w-full md:w-1/2 ps-12 md:ps-0 md:pe-10">
                   <div className="p-6 md:p-8 rounded-2xl card transition-all duration-300 group">
                     {exp.isCurrent && (
                       <span className="inline-block px-3 py-1 rounded-full bg-primary-50 dark:bg-primary-500/10 border border-primary-200 dark:border-primary-500/30 text-primary-500 text-xs font-bold mb-4 uppercase tracking-widest">

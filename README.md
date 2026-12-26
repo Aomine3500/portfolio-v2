@@ -2,7 +2,7 @@
 
 # 🚀 Ahmed Znouda — Portfolio v2
 
-**A modern, bilingual, full-featured personal portfolio built with React + TypeScript + Vite**
+**A modern, trilingual (EN / FR / AR), full-featured personal portfolio built with React + TypeScript + Vite**
 
 [![React](https://img.shields.io/badge/React-18.3.1-61DAFB?style=flat-square&logo=react&logoColor=white)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.5.3-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -37,14 +37,14 @@
 
 Ce portfolio personnel est une **Single Page Application (SPA)** moderne conçue pour présenter les compétences, expériences et projets d'Abdelhamid Znouda — ingénieur IT avec plus de **8 ans d'expérience** en développement full-stack, automatisation IA et systèmes legacy.
 
-L'application est pensée pour offrir une expérience utilisateur fluide et professionnelle, avec un design soigné, des animations subtiles et une navigation intuitive. Elle supporte nativement le **bilinguisme (FR/EN)**, le **mode sombre** et s'adapte parfaitement à tous les formats d'écran.
+L'application est pensée pour offrir une expérience utilisateur fluide et professionnelle, avec un design soigné, des animations subtiles et une navigation intuitive. Elle supporte nativement **trois langues (FR/EN/AR)**, le **mode sombre** et s'adapte parfaitement à tous les formats d'écran.
 
 ---
 
 ## ✨ Fonctionnalités principales
 
-### 🌐 Bilinguisme Français / Anglais
-Toutes les sections de l'application sont disponibles en français et en anglais. La langue choisie est **persistée via `localStorage`**, garantissant une expérience cohérente entre les sessions.
+### 🌐 Français / Anglais / Arabe
+Toutes les pages sont disponibles en français, en anglais et en arabe (mise en page RTL, police Cairo). Un lien avec `?lang=ar` (ou `en`, `fr`) ouvre directement le site dans cette langue. La langue choisie est **persistée via `localStorage`**, garantissant une expérience cohérente entre les sessions.
 
 ### 🌙 Mode sombre / clair
 Un toggle fluide entre les thèmes dark et light, basé sur les **CSS variables Tailwind** et la préférence système de l'utilisateur. L'état est persisté automatiquement.
@@ -124,7 +124,7 @@ portfolio-v2/
 │   │   └── index.ts                 # Interfaces TypeScript globales
 │   │
 │   ├── constants/
-│   │   └── index.ts                 # Contenu statique bilingue (FR/EN)
+│   │   └── index.ts                 # Contenu statique EN et FR (l'arabe est dans ar.ts)
 │   │
 │   ├── App.tsx                      # Composant racine — assemblage des sections
 │   ├── main.tsx                     # Point d'entrée React
@@ -151,7 +151,7 @@ portfolio-v2/
 #### `Navbar.tsx`
 Navigation fixe en haut de page avec :
 - Détection de la **section active** via `useScrollPosition` (highlight dynamique)
-- **Toggle langue** (FR ↔ EN) avec persistance localStorage
+- **Menu de langue** (EN / FR / AR) avec persistance localStorage
 - **Toggle thème** (dark ↔ light) connecté au contexte `useTheme`
 - Menu **hamburger responsive** sur mobile avec animation d'ouverture/fermeture
 - Fond transparent → opaque au scroll
@@ -242,7 +242,7 @@ L'application est organisée en **7 sections** accessibles via la navigation :
 
 ## 📦 Gestion du contenu
 
-Tout le contenu textuel est centralisé dans **`src/constants/index.ts`**, organisé en deux versions (anglais et français) typées via des interfaces TypeScript.
+Tout le contenu textuel est centralisé dans **`src/constants/index.ts`**, organisé en trois versions (anglais et français, plus l'arabe dans **`src/constants/ar.ts`**) typées via des interfaces TypeScript.
 
 Ce fichier contient :
 - `personalInfo` — nom, titre, bio, contact, réseaux sociaux
@@ -394,9 +394,9 @@ dark:    { /* Dégradés sombres pour le mode dark */ }
 
 Toutes les structures de données sont typées dans `src/types/index.ts` :
 - `Experience`, `Education`, `Skill`, `Project` — interfaces des entités
-- `Language` — type union `'en' | 'fr'`
+- `Language` — type union `'en' | 'fr' | 'ar'` (dans `src/i18n.ts`)
 - `Theme` — type union `'dark' | 'light'`
-- `ContentData` — interface racine du contenu bilingue
+- `ContentData` — interface racine du contenu multilingue
 
 ---
 

@@ -17,6 +17,7 @@ import {
   BookOpen,
 } from "lucide-react";
 import type { Lang } from "./Shell";
+import { servicesAr, tunisiaAr } from "./services.ar";
 
 const EMAIL = "ahmed.znouda@gmail.com";
 const D1_REPO = "https://github.com/Aomine3500/d1-assistant-devis-n8n";
@@ -31,22 +32,22 @@ export const TN_PAGE = "/automatisation-ia/tunisie/";
 export type Region = "intl" | "tn";
 
 const whatsapp = (lang: Lang, offer?: string) => {
-  const text =
-    lang === "fr"
-      ? `Bonjour Ahmed, je vous contacte depuis votre site.${offer ? ` Je suis intéressé(e) par : ${offer}.` : ""}\nMon entreprise : `
-      : `Hi Ahmed, I'm contacting you from your website.${offer ? ` I'm interested in: ${offer}.` : ""}\nMy company: `;
+  const text = {
+    fr: `Bonjour Ahmed, je vous contacte depuis votre site.${offer ? ` Je suis intéressé(e) par : ${offer}.` : ""}\nMon entreprise : `,
+    en: `Hi Ahmed, I'm contacting you from your website.${offer ? ` I'm interested in: ${offer}.` : ""}\nMy company: `,
+    ar: `مرحبًا أحمد، أتواصل معك من خلال موقعك.${offer ? ` أودّ الاستفسار عن خدمة: ${offer}.` : ""}\nشركتي: `,
+  }[lang];
   return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 };
 
 const mailto = (lang: Lang, offer?: string) => {
   const subject =
-    lang === "fr"
-      ? `Appel découverte${offer ? ` – ${offer}` : ""}`
-      : `Discovery call${offer ? ` – ${offer}` : ""}`;
-  const body =
-    lang === "fr"
-      ? "Bonjour Ahmed,\n\nMon entreprise : \nCe que je voudrais automatiser : \nMes disponibilités pour un appel de 20 min : \n\nMerci !"
-      : "Hi Ahmed,\n\nMy company: \nWhat I would like to automate: \nMy availability for a 20-minute call: \n\nThanks!";
+    { fr: "Appel découverte", en: "Discovery call", ar: "مكالمة تعارف" }[lang] + (offer ? ` – ${offer}` : "");
+  const body = {
+    fr: "Bonjour Ahmed,\n\nMon entreprise : \nCe que je voudrais automatiser : \nMes disponibilités pour un appel de 20 min : \n\nMerci !",
+    en: "Hi Ahmed,\n\nMy company: \nWhat I would like to automate: \nMy availability for a 20-minute call: \n\nThanks!",
+    ar: "مرحبًا أحمد،\n\nشركتي: \nما أودّ أتمتته: \nالأوقات المناسبة لي لمكالمة مدتها 20 دقيقة: \n\nشكرًا!",
+  }[lang];
   return `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 };
 
@@ -58,14 +59,14 @@ interface Plan {
   points: string[];
 }
 
-interface SubPath {
+export interface SubPath {
   id: PathId;
   label: string;
   text: string;
   plans: Plan[];
 }
 
-interface Offer {
+export interface Offer {
   icon: React.ReactNode;
   name: string;
   price: string;
@@ -346,6 +347,7 @@ const t = {
     tnBanner: "Based in Tunisia? See prices in dinars",
     orEmail: "or by email",
   },
+  ar: servicesAr,
 };
 
 const tn = {
@@ -391,13 +393,15 @@ const tn = {
     priceNote: "Launch prices in Tunisian dinars.",
     altPricing: "International clients: prices in USD",
   },
+  ar: tunisiaAr,
 };
 
 export const TITLES: Record<Region, Record<Lang, string>> = {
-  intl: { fr: t.fr.title, en: t.en.title },
+  intl: { fr: t.fr.title, en: t.en.title, ar: t.ar.title },
   tn: {
     fr: "Automatisation IA pour PME en Tunisie — Ahmed Znouda",
     en: "AI Automation for Small Businesses in Tunisia — Ahmed Znouda",
+    ar: tunisiaAr.title,
   },
 };
 
@@ -459,7 +463,7 @@ const Services: React.FC<{ lang: Lang; region?: Region }> = ({ lang, region = "i
               href={TN_PAGE}
               className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full text-sm font-semibold bg-primary-500/15 text-primary-600 dark:text-primary-400 hover:bg-primary-500/25 transition-colors"
             >
-              <MapPin size={16} /> {c.tnBanner} <ArrowRight size={16} />
+              <MapPin size={16} /> {c.tnBanner} <ArrowRight size={16} className="rtl:rotate-180" />
             </a>
           )}
           <p className="text-sm font-semibold tracking-wide text-primary-500 mb-4">{c.kicker}</p>
@@ -472,7 +476,7 @@ const Services: React.FC<{ lang: Lang; region?: Region }> = ({ lang, region = "i
               <CtaIcon size={18} /> {c.cta}
             </a>
             <a href="#demo" className="btn-outline inline-flex items-center justify-center gap-2 px-7 py-4">
-              {c.ctaDemo} <ArrowRight size={18} />
+              {c.ctaDemo} <ArrowRight size={18} className="rtl:rotate-180" />
             </a>
           </div>
         </div>
@@ -518,7 +522,7 @@ const Services: React.FC<{ lang: Lang; region?: Region }> = ({ lang, region = "i
                 <p className="text-sm text-gray-500 dark:text-gray-400 mt-1 mb-4">{o.forWho}</p>
                 <p className="mb-5">
                   <span className="text-sm text-gray-500 dark:text-gray-400">{c.from} </span>
-                  <span className="text-3xl font-extrabold text-gradient">{o.price}</span>
+                  <span dir="auto" className="text-3xl font-extrabold text-gradient">{o.price}</span>
                 </p>
                 <ul className="space-y-2 mb-8 flex-1">
                   {o.points.map((p) => (
@@ -528,7 +532,7 @@ const Services: React.FC<{ lang: Lang; region?: Region }> = ({ lang, region = "i
                   ))}
                 </ul>
                 <a href={contactHref(o.name)} {...ext} className="btn-outline inline-flex items-center justify-center gap-2 px-6 py-3 text-sm">
-                  {c.cta.split("(")[0].trim()} <ArrowRight size={16} />
+                  {c.cta.split("(")[0].trim()} <ArrowRight size={16} className="rtl:rotate-180" />
                 </a>
               </div>
             ))}
@@ -562,7 +566,7 @@ const Services: React.FC<{ lang: Lang; region?: Region }> = ({ lang, region = "i
                 <div className="flex items-baseline justify-between mb-4">
                   <h4 className="text-lg font-bold">{m.name}</h4>
                   <p>
-                    <span className="text-2xl font-extrabold">{m.price}</span>
+                    <span dir="auto" className="text-2xl font-extrabold">{m.price}</span>
                     <span className="text-sm text-gray-500 dark:text-gray-400">{c.perMonth}</span>
                   </p>
                 </div>
@@ -586,7 +590,7 @@ const Services: React.FC<{ lang: Lang; region?: Region }> = ({ lang, region = "i
             href={isTn ? INTL_PAGE : TN_PAGE}
             className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary-500 hover:underline"
           >
-            {c.altPricing} <ArrowRight size={14} />
+            {c.altPricing} <ArrowRight size={14} className="rtl:rotate-180" />
           </a>
         </div>
       </section>
@@ -638,13 +642,13 @@ const Services: React.FC<{ lang: Lang; region?: Region }> = ({ lang, region = "i
             </div>
             <div className="mt-6 flex flex-col sm:flex-row gap-3 sm:gap-8 sm:flex-wrap text-sm font-semibold">
               <a href={D1_CASE_STUDY} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-primary-500 hover:underline">
-                {c.caseD1} <ArrowRight size={14} />
+                {c.caseD1} <ArrowRight size={14} className="rtl:rotate-180" />
               </a>
               <a href={D1_DOCS} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-primary-500 hover:underline">
-                {c.docsD1} <ArrowRight size={14} />
+                {c.docsD1} <ArrowRight size={14} className="rtl:rotate-180" />
               </a>
               <a href={D2_DOCS} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-primary-500 hover:underline">
-                {c.docsD2} <ArrowRight size={14} />
+                {c.docsD2} <ArrowRight size={14} className="rtl:rotate-180" />
               </a>
             </div>
           </div>

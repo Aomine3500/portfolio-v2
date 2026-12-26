@@ -25,13 +25,14 @@ const sanitizeInput = (str: string): string => {
 interface ContactProps {
   contactInfo: ContactInfo;
   ui: UIContent['contact'];
+  common: UIContent['common'];
   personalInfo: AppContent['personalInfo'];
   prefillMessage?: string;
   onPrefillConsumed?: () => void;
   navItems: UIContent['nav'];
 }
 
-const Contact: React.FC<ContactProps> = ({ contactInfo, ui, personalInfo, prefillMessage, onPrefillConsumed, navItems }) => {
+const Contact: React.FC<ContactProps> = ({ contactInfo, ui, common, personalInfo, prefillMessage, onPrefillConsumed, navItems }) => {
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState<string>('');
   const [copiedText, setCopiedText] = useState<string | null>(null);
@@ -193,7 +194,7 @@ const Contact: React.FC<ContactProps> = ({ contactInfo, ui, personalInfo, prefil
             </div>
 
             <div className="p-8 rounded-2xl card relative group overflow-hidden">
-              <div className="absolute top-0 right-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity">
+              <div className="absolute top-0 end-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity">
                 <button
                   onClick={() => copyToClipboard(contactInfo.address)}
                   className="gloss p-2 rounded-xl bg-gray-100 dark:bg-white/5 text-gray-500 hover:text-primary-500 transition-colors"
@@ -216,7 +217,7 @@ const Contact: React.FC<ContactProps> = ({ contactInfo, ui, personalInfo, prefil
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
-                    className="absolute bottom-4 right-8 text-xs font-bold text-primary-500"
+                    className="absolute bottom-4 end-8 text-xs font-bold text-primary-500"
                   >
                     {ui.copied}
                   </motion.span>
@@ -271,7 +272,8 @@ const Contact: React.FC<ContactProps> = ({ contactInfo, ui, personalInfo, prefil
                     type="email"
                     name="user_email"
                     required
-                    className="field"
+                    dir="ltr"
+                    className="field rtl:text-right"
                     placeholder={ui.emailPlaceholder}
                   />
                 </div>
@@ -296,7 +298,7 @@ const Contact: React.FC<ContactProps> = ({ contactInfo, ui, personalInfo, prefil
                 ${formStatus === 'success' ? 'gloss bg-emerald-500 shadow-xl' : formStatus === 'error' ? 'gloss bg-red-500 shadow-xl' : 'btn-gradient'} 
                 `}
               >
-                {formStatus === 'idle' && <><Send size={20} /> {ui.sendBtn}</>}
+                {formStatus === 'idle' && <><Send size={20} className="rtl:-scale-x-100" /> {ui.sendBtn}</>}
                 {formStatus === 'submitting' && <span>{ui.sendingBtn}</span>}
                 {formStatus === 'success' && <><CheckCircle size={20} /> {ui.sentBtn}</>}
                 {formStatus === 'error' && <><AlertCircle size={20} /> {ui.errorBtn}</>}
@@ -343,10 +345,10 @@ const Contact: React.FC<ContactProps> = ({ contactInfo, ui, personalInfo, prefil
             </p>
             <p className="mt-3 text-sm text-gray-500 dark:text-gray-400 flex justify-center gap-6">
               <a href="/automatisation-ia/" className="hover:text-primary-500 dark:hover:text-white transition-colors">
-                {navItems.some((i) => i.name === 'À propos') ? 'Automatisation IA' : 'AI Automation'}
+                {common.aiAutomation}
               </a>
               <a href="/confidentialite/" className="hover:text-primary-500 dark:hover:text-white transition-colors">
-                {navItems.some((i) => i.name === 'À propos') ? 'Confidentialité' : 'Privacy'}
+                {common.privacy}
               </a>
             </p>
           </div>
@@ -365,7 +367,7 @@ const ContactCard = ({ icon: Icon, title, details, hrefPrefix, onCopy, isCopied,
     <div className="space-y-2">
       {details.map((detail: string, idx: number) => (
         <div key={idx} className="flex items-center justify-between group/item">
-          <a href={`${hrefPrefix}${detail}`} className="block text-gray-500 dark:text-gray-400 hover:text-primary-500 transition-colors text-sm break-all">
+          <a href={`${hrefPrefix}${detail}`} dir="ltr" className="block text-gray-500 dark:text-gray-400 hover:text-primary-500 transition-colors text-sm break-all">
             {detail}
           </a>
           <button
@@ -384,7 +386,7 @@ const ContactCard = ({ icon: Icon, title, details, hrefPrefix, onCopy, isCopied,
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0 }}
-          className="absolute top-4 right-4 text-[10px] font-bold text-primary-500 bg-primary-50 dark:bg-primary-500/10 px-2 py-1 rounded-full"
+          className="absolute top-4 end-4 text-[10px] font-bold text-primary-500 bg-primary-50 dark:bg-primary-500/10 px-2 py-1 rounded-full"
         >
           {copiedLabel}
         </motion.span>

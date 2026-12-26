@@ -219,6 +219,13 @@ describe('navbar', () => {
   });
 });
 
+/** Open the language menu and choose a language by its code. */
+const pickLanguage = async (code) => {
+  await ev(`document.querySelector('[data-testid="language-button"]').click()`);
+  await waitFor(`!!document.querySelector('[role="menuitemradio"][lang="${code}"]')`, 2000, 'language menu');
+  await ev(`document.querySelector('[role="menuitemradio"][lang="${code}"]').click()`);
+};
+
 describe('theme & language toggles', () => {
   test('theme toggle flips the <html> class and persists to localStorage', async () => {
     await load(URL_, { clearStorage: true });
@@ -235,7 +242,7 @@ describe('theme & language toggles', () => {
   test('language toggle switches EN -> FR (html lang, nav labels, persistence) and back', async () => {
     await load(URL_, { clearStorage: true });
     assert.equal(await ev('document.documentElement.lang'), 'en');
-    await ev('document.querySelector(\'[aria-label="Toggle language"]\').click()');
+    await pickLanguage('fr');
     await sleep(400);
     assert.equal(await ev('document.documentElement.lang'), 'fr');
     assert.equal(await ev('localStorage.getItem("language")'), 'fr');
@@ -243,7 +250,7 @@ describe('theme & language toggles', () => {
     assert.ok(!nav.includes('About'), 'nav still in English: ' + nav.join(','));
     await load(URL_); // reload keeps language
     assert.equal(await ev('document.documentElement.lang'), 'fr');
-    await ev('document.querySelector(\'[aria-label="Toggle language"]\').click()');
+    await pickLanguage('en');
     await sleep(300);
     assert.equal(await ev('document.documentElement.lang'), 'en');
   });
@@ -467,5 +474,69 @@ describe('responsive (375x812 mobile)', () => {
     assert.equal(await ev(`!!document.querySelector('div.fixed.top-20')`), false, 'menu should close after selecting');
     const top = await ev('document.getElementById("education").getBoundingClientRect().top');
     assert.ok(Math.abs(top) < 120, `#education top=${top}`);
+  });
+});
+
+describe('Arabic (right-to-left)', () => {
+  const PAGES = ['/', '/automatisation-ia/', '/automatisation-ia/tunisie/', '/confidentialite/', '/demo/orange-grove/'];
+  const htmlState = () => ev('[document.documentElement.lang, document.documentElement.dir].join()');
+
+  test('the menu switches to Arabic, sets dir="rtl", and going back restores ltr', async () => {
+    await load(URL_, { clearStorage: true });
+    await pickLanguage('ar');
+    await sleep(300);
+    assert.equal(await htmlState(), 'ar,rtl');
+    assert.equal(await ev('localStorage.getItem("language")'), 'ar');
+    assert.match(await ev('getComputedStyle(document.querySelector("#about p")).fontFamily'), /^"?Cairo/);
+    await pickLanguage('en');
+    await sleep(300);
+    assert.equal(await htmlState(), 'en,ltr');
+  });
+
+  test('?lang=ar opens the site in Arabic and is then removed from the address', async () => {
+    await load(URL_, { clearStorage: true });
+    await load(URL_ + '/?lang=ar');
+    assert.equal(await htmlState(), 'ar,rtl');
+    assert.equal(await ev('location.search'), '');
+  });
+
+  for (const [name, width, mobile] of [['desktop', 1280, false], ['mobile', 375, true]]) {
+    test(`every page stays in Arabic without horizontal overflow (${name})`, async () => {
+      await send('Emulation.setDeviceMetricsOverride', { width, height: 850, deviceScaleFactor: 1, mobile });
+      try {
+        await load(URL_, { storage: { language: 'ar' } });
+        for (const page of PAGES) {
+          await load(URL_ + page);
+          assert.equal(await htmlState(), 'ar,rtl', page);
+          assert.match(await ev('document.querySelector("h1").textContent'), /[\u0600-\u06FF]/, page);
+          assert.equal(await ev(`document.querySelector("nav .logo").textContent`), "أحمد زنودة", page);
+          const { sw, cw } = await ev('({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth })');
+          assert.ok(sw <= cw + 1, `${page}: scrollWidth ${sw} > ${cw}`);
+        }
+      } finally {
+        await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
+      }
+    });
+  }
+
+  test('certificate carousel: the arrows move through the list and back', async () => {
+    await load(URL_, { storage: { language: 'ar' } });
+    await scrollToId('education');
+    const arrow = (label) => `document.querySelector('#education button[aria-label="${label}"]')`;
+    const [prev, next] = [arrow('الشهادات السابقة'), arrow('الشهادات التالية')];
+    assert.equal(await ev(`${prev}.disabled`), true);
+    await ev(`${next}.click()`);
+    await waitFor(`${prev}.disabled === false`, 3000, 'carousel moved');
+    await ev(`${prev}.click()`);
+    await waitFor(`${prev}.disabled === true`, 3000, 'carousel back at the start');
+  });
+
+  test('Gaztrack Pro and Mind Screen cards keep their names and open an Arabic detail view', async () => {
+    for (const name of ['Gaztrack Pro', 'Mind Screen']) {
+      await load(URL_, { storage: { language: 'ar' } });
+      await scrollToId('projects');
+      await ev(`[...document.querySelectorAll('#projects h3')].find(h => h.textContent.trim() === '${name}').closest('.group').click()`);
+      await waitFor(`/العودة إلى الموقع/.test(document.body.innerText)`, 4000, name);
+    }
   });
 });

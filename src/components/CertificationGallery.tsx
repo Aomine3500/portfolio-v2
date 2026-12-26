@@ -9,6 +9,8 @@ interface CertificationGalleryProps {
   ui: UIContent['education'];
 }
 
+const isRtlPage = () => document.documentElement.dir === 'rtl';
+
 const arrowClass =
   'card rounded-full w-11 h-11 flex-shrink-0 flex items-center justify-center text-gray-700 dark:text-gray-200 hover:text-primary-500 disabled:opacity-40 disabled:pointer-events-none';
 
@@ -20,8 +22,10 @@ const CertificationGallery: React.FC<CertificationGalleryProps> = ({ certificati
   const updateEdges = useCallback(() => {
     const el = trackRef.current;
     if (!el) return;
-    const start = el.scrollLeft <= 4;
-    const end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+    // scrollLeft runs from 0 to negative values in right-to-left pages
+    const scrolled = Math.abs(el.scrollLeft);
+    const start = scrolled <= 4;
+    const end = scrolled + el.clientWidth >= el.scrollWidth - 4;
     setEdges((prev) => (prev.start === start && prev.end === end ? prev : { start, end }));
   }, []);
 
@@ -31,25 +35,31 @@ const CertificationGallery: React.FC<CertificationGalleryProps> = ({ certificati
     return () => window.removeEventListener('resize', updateEdges);
   }, [updateEdges]);
 
+  // New language: the reading direction may have changed, so start again from the first certificate
+  useEffect(() => {
+    trackRef.current?.scrollTo({ left: 0, behavior: 'auto' });
+    updateEdges();
+  }, [certifications, updateEdges]);
+
   const scrollTrack = (direction: 1 | -1) => {
     const el = trackRef.current;
     const item = el?.querySelector('li');
     if (!el || !item) return;
-    // Whole cards only, so the next one always lands on the left edge
+    // Whole cards only, so the next one always lands on the starting edge
     const step = item.offsetWidth + 20;
     const count = Math.max(1, Math.floor(el.clientWidth / step));
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    el.scrollBy({ left: direction * step * count, behavior: reduced ? 'auto' : 'smooth' });
+    el.scrollBy({ left: direction * step * count * (isRtlPage() ? -1 : 1), behavior: reduced ? 'auto' : 'smooth' });
   };
 
   return (
     <>
       <div className="flex justify-end gap-3 mb-4">
         <button type="button" onClick={() => scrollTrack(-1)} disabled={edges.start} aria-label={ui.certsPrev} className={arrowClass}>
-          <ChevronLeft size={20} />
+          <ChevronLeft size={20} className="rtl:rotate-180" />
         </button>
         <button type="button" onClick={() => scrollTrack(1)} disabled={edges.end} aria-label={ui.certsNext} className={arrowClass}>
-          <ChevronRight size={20} />
+          <ChevronRight size={20} className="rtl:rotate-180" />
         </button>
       </div>
 
@@ -64,7 +74,7 @@ const CertificationGallery: React.FC<CertificationGalleryProps> = ({ certificati
               type="button"
               onClick={() => setOpenIndex(index)}
               aria-haspopup="dialog"
-              className="group card rounded-2xl overflow-hidden w-full h-full text-left flex flex-col"
+              className="group card rounded-2xl overflow-hidden w-full h-full text-start flex flex-col"
             >
               <span className="relative block w-full aspect-[4/3] bg-slate-100 dark:bg-slate-800">
                 <img
@@ -73,7 +83,7 @@ const CertificationGallery: React.FC<CertificationGalleryProps> = ({ certificati
                   loading="lazy"
                   className="absolute inset-0 w-full h-full p-3 object-contain transition-transform duration-500 group-hover:scale-[1.03]"
                 />
-                <span className="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-primary-600 text-white flex items-center justify-center shadow-md">
+                <span className="absolute bottom-3 end-3 w-9 h-9 rounded-full bg-primary-600 text-white flex items-center justify-center shadow-md">
                   <Maximize2 size={16} aria-hidden="true" />
                 </span>
               </span>
@@ -131,8 +141,10 @@ const CertificationLightbox: React.FC<CertificationLightboxProps> = ({ certifica
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
-      else if (e.key === 'ArrowRight') onChange((index + 1) % total);
-      else if (e.key === 'ArrowLeft') onChange((index - 1 + total) % total);
+      else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        const forward = (e.key === 'ArrowRight') !== isRtlPage();
+        onChange((index + (forward ? 1 : -1) + total) % total);
+      }
       else if (e.key === 'Tab') {
         const items = dialogRef.current?.querySelectorAll<HTMLElement>('button, a[href]');
         if (!items?.length) return;
@@ -171,13 +183,13 @@ const CertificationLightbox: React.FC<CertificationLightboxProps> = ({ certifica
           className="w-full max-w-4xl rounded-2xl overflow-hidden bg-white dark:bg-slate-900 shadow-2xl"
         >
           <div className="flex items-center justify-between gap-3 px-4 py-3">
-            <span className="text-sm font-medium text-gray-600 dark:text-gray-400" aria-live="polite">{index + 1} / {total}</span>
+            <span className="text-sm font-medium text-gray-600 dark:text-gray-400" aria-live="polite" dir="ltr">{index + 1} / {total}</span>
             <div className="flex gap-2">
               <button type="button" onClick={() => onChange((index - 1 + total) % total)} aria-label={ui.certsPrev} className={arrowClass}>
-                <ChevronLeft size={20} />
+                <ChevronLeft size={20} className="rtl:rotate-180" />
               </button>
               <button type="button" onClick={() => onChange((index + 1) % total)} aria-label={ui.certsNext} className={arrowClass}>
-                <ChevronRight size={20} />
+                <ChevronRight size={20} className="rtl:rotate-180" />
               </button>
               <button ref={closeRef} type="button" onClick={onClose} aria-label={ui.certsClose} className={arrowClass}>
                 <X size={20} />

@@ -41,35 +41,37 @@ before(async () => {
   content = mod.content;
 });
 
-describe('content: EN / FR parity', () => {
-  test('both languages are defined', () => {
-    assert.ok(content.en && content.fr);
+describe('content: EN / FR / AR parity', () => {
+  test('all three languages are defined', () => {
+    assert.ok(content.en && content.fr && content.ar);
   });
 
-  test('EN and FR have an identical structure (keys, array lengths, value types)', () => {
+  test('EN, FR and AR have an identical structure (keys, array lengths, value types)', () => {
     assert.deepEqual(shape(content.fr), shape(content.en));
+    assert.deepEqual(shape(content.ar), shape(content.en));
   });
 
-  test('language-independent values (ids, skill levels, URLs, images) match between EN and FR', () => {
-    for (const lang of ['en', 'fr']) {
-      assert.deepEqual(
-        content[lang].experiences.map((e) => e.id),
-        content.en.experiences.map((e) => e.id),
-      );
+  test('language-independent values (ids, skill levels, URLs, images) match between languages', () => {
+    const fixed = (c) => ({
+      experiences: c.experiences.map((e) => e.id),
+      education: c.education.map((e) => e.id),
+      certifications: c.certifications.map((x) => [x.id, x.title, x.issuer, x.platform, x.issuedOn, x.image, x.url]),
+      levels: c.skillCategories.map((k) => k.skills.map((s) => s.level)),
+      contact: [c.contactInfo.email, c.contactInfo.phone],
+      projects: c.projects.map((p) => [p.id, p.image, p.sourceUrl, p.websiteUrl, p.playStoreUrl, p.type, p.types]),
+    });
+    for (const lang of ['fr', 'ar']) assert.deepEqual(fixed(content[lang]), fixed(content.en), lang);
+  });
+
+  test('project names Gaztrack Pro and Mind Screen are never translated', () => {
+    for (const lang of ['en', 'fr', 'ar']) {
+      const title = (id) => content[lang].projects.find((p) => p.id === id).title;
+      assert.equal(title(1), 'Gaztrack Pro');
+      assert.equal(title(3), 'Mind Screen');
     }
-    assert.deepEqual(
-      content.fr.skillCategories.map((c) => c.skills.map((s) => s.level)),
-      content.en.skillCategories.map((c) => c.skills.map((s) => s.level)),
-    );
-    assert.deepEqual(content.fr.contactInfo.email, content.en.contactInfo.email);
-    assert.deepEqual(content.fr.contactInfo.phone, content.en.contactInfo.phone);
-    assert.deepEqual(
-      content.fr.projects.map((p) => [p.image, p.sourceUrl, p.websiteUrl, p.type]),
-      content.en.projects.map((p) => [p.image, p.sourceUrl, p.websiteUrl, p.type]),
-    );
   });
 
-  test('no empty strings anywhere in EN or FR content', () => {
+  test('no empty strings anywhere in any language', () => {
     const empties = [];
     const walk = (v, p) => {
       if (typeof v === 'string' && v.trim() === '') empties.push(p);
@@ -78,6 +80,7 @@ describe('content: EN / FR parity', () => {
     };
     walk(content.en, 'en');
     walk(content.fr, 'fr');
+    walk(content.ar, 'ar');
     assert.deepEqual(empties, []);
   });
 
@@ -93,13 +96,19 @@ describe('content: EN / FR parity', () => {
 });
 
 describe('content: data validity', () => {
-  for (const lang of ['en', 'fr']) {
+  for (const lang of ['en', 'fr', 'ar']) {
     describe(lang, () => {
-      test('ids are unique within experiences, education and projects', () => {
-        for (const list of ['experiences', 'education', 'projects']) {
+      test('ids are unique within experiences, education, certifications and projects', () => {
+        for (const list of ['experiences', 'education', 'certifications', 'projects']) {
           const ids = content[lang][list].map((x) => x.id);
           assert.equal(new Set(ids).size, ids.length, `${list} has duplicate ids`);
         }
+      });
+
+      test('certifications are ordered from the most recent to the oldest', () => {
+        const dates = content[lang].certifications.map((c) => c.issuedOn);
+        for (const d of dates) assert.match(d, /^\d{4}-\d{2}-\d{2}$/);
+        assert.deepEqual(dates, [...dates].sort().reverse());
       });
 
       test('skill levels are numbers between 0 and 100', () => {
@@ -184,6 +193,13 @@ describe('static assets referenced by the site exist in /public', () => {
   test('local project images', () => {
     for (const p of content.en.projects.filter((x) => x.image?.startsWith('/'))) {
       assert.ok(existsPublic(p.image), `${p.title}: ${p.image}`);
+    }
+  });
+
+  test('certificate images and their thumbnails', () => {
+    for (const c of content.en.certifications) {
+      assert.ok(existsPublic(c.image), c.image);
+      assert.ok(existsPublic(c.image.replace('.jpg', '-thumb.jpg')), `${c.image} thumbnail`);
     }
   });
 

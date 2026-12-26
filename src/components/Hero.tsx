@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { MessageCircle, Github, Linkedin, Facebook, Share2, Code2, Smartphone, Database, Bot } from 'lucide-react';
 import { AppContent, UIContent } from '../types';
 import { motion } from 'framer-motion';
-import { Language } from '../App';
+import { Language } from '../i18n';
 import XIcon from './XIcon';
 import CvDownloadMenu from './CvDownloadMenu';
 
@@ -67,7 +67,7 @@ const Hero: React.FC<HeroProps> = ({ data, ui, language }) => {
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7 }}
-            className="flex-1 text-center lg:text-left"
+            className="flex-1 text-center lg:text-start"
           >
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
@@ -87,7 +87,7 @@ const Hero: React.FC<HeroProps> = ({ data, ui, language }) => {
             >
               <span className="text-xl md:text-2xl font-semibold text-primary-600 dark:text-primary-400">
                 {displayText}
-                <span className="inline-block w-[3px] h-6 md:h-7 bg-accent-500 ml-1 animate-blink align-middle" />
+                <span className="inline-block w-[3px] h-6 md:h-7 bg-accent-500 ms-1 animate-blink align-middle" />
               </span>
             </motion.div>
 
